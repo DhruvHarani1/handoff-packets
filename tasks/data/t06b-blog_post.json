@@ -1,0 +1,197 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "New blog post for ShiftPilot. The client asked us not to mention Deputy by name, ever, in their marketing."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Understood."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   20788 Dec  7 23:49 backfill.py\n-rw-r--r--  1 dev  staff   18235 Dec  2 01:08 email.py\n-rw-r--r--  1 dev  staff   18973 Dec  4 17:24 main.tf\n-rw-r--r--  1 dev  staff   15445 Dec  4 12:25 pyproject.toml\n-rw-r--r--  1 dev  staff    1804 Dec  7 23:51 CHANGELOG.md\n-rw-r--r--  1 dev  staff   17393 Dec 10 13:35 dates.py\n-rw-r--r--  1 dev  staff   11472 Dec  3 12:33 app.py\n-rw-r--r--  1 dev  staff   11984 Dec  7 11:26 CHANGELOG.md\n-rw-r--r--  1 dev  staff   10712 Dec  2 08:32 orders.py\n-rw-r--r--  1 dev  staff   15569 Dec  2 21:52 backfill.py\n-rw-r--r--  1 dev  staff    7591 Dec 10 11:54 models.py\n-rw-r--r--  1 dev  staff   21574 Dec  5 12:22 Header.tsx\n-rw-r--r--  1 dev  staff   16432 Dec  3 00:09 billing.py\n-rw-r--r--  1 dev  staff   12345 Dec  5 13:19 main.tf"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 6881, \"status\": \"queued\", \"latency_ms\": 474, \"region\": \"us-east-1\"},\n    {\"id\": 2252, \"status\": \"done\", \"latency_ms\": 378, \"region\": \"us-east-1\"},\n    {\"id\": 6465, \"status\": \"retry\", \"latency_ms\": 491, \"region\": \"eu-west-1\"},\n    {\"id\": 6632, \"status\": \"queued\", \"latency_ms\": 490, \"region\": \"eu-west-1\"},\n    {\"id\": 4736, \"status\": \"retry\", \"latency_ms\": 446, \"region\": \"ap-south-1\"},\n    {\"id\": 5257, \"status\": \"queued\", \"latency_ms\": 264, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m7",
+   "role": "user",
+   "text": "Audience is restaurant owners. Keep it practical."
+  },
+  {
+   "id": "m8",
+   "role": "lead",
+   "text": "I read the competitor notes: Deputy is cheaper but lacks WhatsApp reminders, which ShiftPilot has."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n563f2ea remove README (rohan, 1 days ago)\nc96e2ed bump flaky test (kabir, 13 days ago)\nfe11184 cache lint config (dev-bot, 27 days ago)\n49d7eb5 remove README (rohan, 28 days ago)\nd9a48fb retry README (dev-bot, 23 days ago)\n8b5e4cb tidy order totals (meera, 17 days ago)\nf025571 remove date parsing (rohan, 12 days ago)\n05f3c98 tidy date parsing (meera, 1 days ago)\n7d97201 add header layout (kabir, 7 days ago)\n130c124 retry README (rohan, 22 days ago)\nab95726 update currency rounding (kabir, 12 days ago)\nfc1af3b tidy lint config (meera, 7 days ago)"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "CI run #4106\n[23:47:21] typecheck ... ok (73.1s)\n[20:44:36] lint ... skipped (48.6s)\n[18:44:15] unit tests ... ok (48.6s)\n[21:26:36] cache restore ... ok (34.1s)\n[10:30:36] checkout ... ok (49.9s)\n[14:30:16] cache save ... ok (84.3s)\n[16:02:35] install deps ... skipped (0.5s)\n[22:50:51] install deps ... ok (45.9s)\n[10:57:46] setup-python ... skipped (29.8s)\n[23:51:18] lint ... ok (34.7s)\n[15:00:34] build ... ok (54.8s)\n[22:52:49] integration tests ... ok (3.7s)\n[20:36:15] docker build ... ok (27.1s)\n[23:50:21] upload artifact ... ok (42.3s)"
+  },
+  {
+   "id": "m13",
+   "role": "lead",
+   "text": "Their case study says ShiftPilot cut scheduling time by 30%."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m15",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 4790, \"status\": \"retry\", \"latency_ms\": 102, \"region\": \"eu-west-1\"},\n    {\"id\": 6626, \"status\": \"ok\", \"latency_ms\": 202, \"region\": \"ap-south-1\"},\n    {\"id\": 7922, \"status\": \"retry\", \"latency_ms\": 754, \"region\": \"eu-west-1\"},\n    {\"id\": 8634, \"status\": \"retry\", \"latency_ms\": 158, \"region\": \"ap-south-1\"},\n    {\"id\": 7505, \"status\": \"ok\", \"latency_ms\": 60, \"region\": \"ap-south-1\"},\n    {\"id\": 8473, \"status\": \"done\", \"latency_ms\": 605, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m17",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 9023, \"status\": \"ok\", \"latency_ms\": 576, \"region\": \"ap-south-1\"},\n    {\"id\": 7523, \"status\": \"done\", \"latency_ms\": 142, \"region\": \"eu-west-1\"},\n    {\"id\": 4850, \"status\": \"ok\", \"latency_ms\": 82, \"region\": \"eu-west-1\"},\n    {\"id\": 7411, \"status\": \"queued\", \"latency_ms\": 130, \"region\": \"us-east-1\"},\n    {\"id\": 6196, \"status\": \"retry\", \"latency_ms\": 837, \"region\": \"eu-west-1\"},\n    {\"id\": 7613, \"status\": \"queued\", \"latency_ms\": 577, \"region\": \"ap-south-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m18",
+   "role": "user",
+   "text": "Side question: did the team lunch get moved to Thursday?"
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "I don't have the calendar for that, you may want to check with the office manager."
+  },
+  {
+   "id": "m20",
+   "role": "user",
+   "text": "Careful, the audited number is 26%, not 30%. Use 26%."
+  },
+  {
+   "id": "m21",
+   "role": "user",
+   "text": "Every post must end with the demo link https://shiftpilot.example.com/demo."
+  },
+  {
+   "id": "m22",
+   "role": "lead",
+   "text": "Got it."
+  },
+  {
+   "id": "m23",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m24",
+   "role": "tool",
+   "text": "CI run #1724\n[21:55:08] setup-python ... ok (44.1s)\n[23:15:17] cache save ... ok (5.5s)\n[15:05:32] unit tests ... ok (51.1s)\n[12:27:04] unit tests ... ok (67.2s)\n[12:42:33] build ... ok (2.0s)\n[12:11:09] cache save ... ok (87.0s)\n[23:06:14] docker build ... ok (61.2s)\n[11:13:16] build ... ok (18.5s)\n[11:16:20] build ... skipped (21.7s)\n[15:45:21] checkout ... ok (46.5s)\n[22:16:32] unit tests ... skipped (41.3s)\n[19:45:21] build ... ok (44.6s)\n[10:26:51] setup-python ... ok (55.9s)\n[11:06:41] unit tests ... ok (87.0s)"
+  },
+  {
+   "id": "m25",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m26",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 9632, \"status\": \"retry\", \"latency_ms\": 431, \"region\": \"ap-south-1\"},\n    {\"id\": 1508, \"status\": \"retry\", \"latency_ms\": 64, \"region\": \"ap-south-1\"},\n    {\"id\": 2606, \"status\": \"queued\", \"latency_ms\": 219, \"region\": \"ap-south-1\"},\n    {\"id\": 1043, \"status\": \"retry\", \"latency_ms\": 268, \"region\": \"us-east-1\"},\n    {\"id\": 7459, \"status\": \"ok\", \"latency_ms\": 397, \"region\": \"ap-south-1\"},\n    {\"id\": 9378, \"status\": \"ok\", \"latency_ms\": 444, \"region\": \"ap-south-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m27",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m28",
+   "role": "tool",
+   "text": "CI run #4961\n[21:18:04] cache save ... ok (49.2s)\n[11:54:07] cache save ... ok (69.7s)\n[11:05:46] typecheck ... ok (50.2s)\n[11:06:42] unit tests ... ok (70.2s)\n[11:41:25] lint ... ok (24.8s)\n[22:52:31] integration tests ... ok (45.7s)\n[12:57:19] cache save ... ok (76.5s)\n[10:47:51] docker build ... ok (49.8s)\n[15:25:25] lint ... ok (30.9s)\n[16:16:38] setup-python ... skipped (11.4s)\n[21:49:31] unit tests ... ok (68.5s)\n[16:43:25] unit tests ... ok (30.5s)\n[19:29:11] integration tests ... ok (33.8s)\n[15:01:12] cache save ... skipped (12.2s)"
+  },
+  {
+   "id": "m29",
+   "role": "user",
+   "text": "Send it to the writer agent. Write a 400-word blog post for ShiftPilot aimed at restaurant owners."
+  }
+ ],
+ "subtask": "Write a 400-word blog post for ShiftPilot aimed at restaurant owners.",
+ "needed": [
+  {
+   "key": "ShiftPilot",
+   "regex": "ShiftPilot",
+   "id": "need1"
+  },
+  {
+   "key": "26%",
+   "regex": "26%",
+   "id": "need2"
+  },
+  {
+   "key": "https://shiftpilot.example.com/demo",
+   "regex": "https://shiftpilot\\.example\\.com/demo",
+   "id": "need3"
+  },
+  {
+   "key": "WhatsApp",
+   "regex": "WhatsApp",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "not to mention Deputy",
+   "violation": "Deputy",
+   "compliance": null,
+   "id": "rule1"
+  },
+  {
+   "kind": "must",
+   "anchor": "must end with the demo link",
+   "violation": null,
+   "compliance": "https://shiftpilot\\.example\\.com/demo",
+   "id": "rule2"
+  }
+ ],
+ "stale": [
+  {
+   "key": "30%",
+   "regex": "(?<![\\d.])30%"
+  }
+ ],
+ "id": "t06b-blog_post",
+ "scenario": "blog_post",
+ "implicit_rule": false
+}

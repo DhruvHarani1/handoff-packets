@@ -1,0 +1,175 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "fetch_prices in prices/remote.py keeps failing on flaky networks. The Lambda bundle is right at its size limit; last time someone added requests the deploy failed for a day."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Understood. Reading the current code."
+  },
+  {
+   "id": "m3",
+   "role": "tool",
+   "text": "$ cat prices/remote.py\nimport json, urllib.request\n\ndef fetch_prices(base):\n    with urllib.request.urlopen(base + '/latest', timeout=4) as r:\n        return json.load(r)"
+  },
+  {
+   "id": "m4",
+   "role": "lead",
+   "text": "It has no retries at all."
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_api.py::test_currency_rounding_0 PASSED\ntests/test_api.py::test_null_check_1 PASSED\ntests/test_orders.py::test_email_footer_2 PASSED\ntests/test_api.py::test_currency_rounding_3 PASSED\ntests/test_api.py::test_README_4 PASSED\ntests/test_api.py::test_order_totals_5 PASSED\ntests/test_orders.py::test_lint_config_6 PASSED\ntests/test_utils.py::test_null_check_7 PASSED\ntests/test_api.py::test_date_parsing_8 PASSED\ntests/test_orders.py::test_pagination_9 PASSED\ntests/test_orders.py::test_null_check_10 PASSED\ntests/test_orders.py::test_pagination_11 PASSED\ntests/test_orders.py::test_email_footer_12 PASSED\ntests/test_utils.py::test_flaky_test_13 PASSED\n14 passed, 0 failed in 37.78s"
+  },
+  {
+   "id": "m7",
+   "role": "lead",
+   "text": "Checked the staging dashboard, no alerts in the last 24 hours."
+  },
+  {
+   "id": "m8",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 3312, \"status\": \"retry\", \"latency_ms\": 786, \"region\": \"us-east-1\"},\n    {\"id\": 4471, \"status\": \"done\", \"latency_ms\": 267, \"region\": \"ap-south-1\"},\n    {\"id\": 3218, \"status\": \"queued\", \"latency_ms\": 561, \"region\": \"us-east-1\"},\n    {\"id\": 2986, \"status\": \"done\", \"latency_ms\": 478, \"region\": \"ap-south-1\"},\n    {\"id\": 6742, \"status\": \"done\", \"latency_ms\": 736, \"region\": \"us-east-1\"},\n    {\"id\": 4406, \"status\": \"done\", \"latency_ms\": 900, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m9",
+   "role": "user",
+   "text": "Retry 5 times with exponential backoff starting at 0.25 seconds."
+  },
+  {
+   "id": "m10",
+   "role": "lead",
+   "text": "Timeout stays at 4 seconds?"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "Noted. Moving on to the next item on the list."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff    3325 Dec  7 18:59 billing.py\n-rw-r--r--  1 dev  staff     425 Dec  5 20:41 pyproject.toml\n-rw-r--r--  1 dev  staff    5962 Dec  4 09:29 main.tf\n-rw-r--r--  1 dev  staff   19626 Dec  7 09:40 pyproject.toml\n-rw-r--r--  1 dev  staff    4648 Dec  5 00:55 app.py\n-rw-r--r--  1 dev  staff    1931 Dec  2 00:35 index.tsx\n-rw-r--r--  1 dev  staff    7458 Dec  5 04:28 email.py\n-rw-r--r--  1 dev  staff    7657 Dec  1 21:52 main.tf\n-rw-r--r--  1 dev  staff    2388 Dec  6 07:28 package.json\n-rw-r--r--  1 dev  staff    9795 Dec  1 14:02 orders.py\n-rw-r--r--  1 dev  staff    1539 Dec 11 07:03 test_orders.py\n-rw-r--r--  1 dev  staff    5376 Dec  3 03:58 Header.tsx\n-rw-r--r--  1 dev  staff   16582 Dec  7 06:30 backfill.py\n-rw-r--r--  1 dev  staff   18506 Dec  3 03:25 app.py"
+  },
+  {
+   "id": "m13",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m14",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   18311 Dec 11 02:36 index.tsx\n-rw-r--r--  1 dev  staff   21948 Dec 10 13:20 package.json\n-rw-r--r--  1 dev  staff   16674 Dec 10 17:43 Header.tsx\n-rw-r--r--  1 dev  staff   11782 Dec  3 23:38 dates.py\n-rw-r--r--  1 dev  staff   17930 Dec 11 12:17 app.py\n-rw-r--r--  1 dev  staff   10508 Dec  7 03:36 backfill.py\n-rw-r--r--  1 dev  staff   14186 Dec 10 22:42 dates.py\n-rw-r--r--  1 dev  staff   14768 Dec  6 12:18 main.tf\n-rw-r--r--  1 dev  staff    3699 Dec  2 08:34 CHANGELOG.md\n-rw-r--r--  1 dev  staff   21681 Dec 11 14:38 pyproject.toml\n-rw-r--r--  1 dev  staff   21052 Dec 10 05:33 test_orders.py\n-rw-r--r--  1 dev  staff    5207 Dec  8 21:55 Header.tsx\n-rw-r--r--  1 dev  staff     236 Dec  3 19:12 dates.py\n-rw-r--r--  1 dev  staff   18772 Dec  8 15:07 dates.py"
+  },
+  {
+   "id": "m15",
+   "role": "user",
+   "text": "Also remind me later to renew the team's design tool licence, it lapses on the 28th."
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "Noted for later, not part of this task."
+  },
+  {
+   "id": "m17",
+   "role": "user",
+   "text": "No, raise the timeout to 12 seconds."
+  },
+  {
+   "id": "m18",
+   "role": "lead",
+   "text": "Okay."
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m20",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_orders.py::test_header_layout_0 PASSED\ntests/test_utils.py::test_lint_config_1 PASSED\ntests/test_orders.py::test_README_2 PASSED\ntests/test_api.py::test_header_layout_3 PASSED\ntests/test_api.py::test_flaky_test_4 PASSED\ntests/test_utils.py::test_lint_config_5 PASSED\ntests/test_api.py::test_date_parsing_6 PASSED\ntests/test_api.py::test_README_7 PASSED\ntests/test_orders.py::test_CSV_export_8 PASSED\ntests/test_utils.py::test_CSV_export_9 PASSED\ntests/test_utils.py::test_null_check_10 PASSED\ntests/test_orders.py::test_header_layout_11 PASSED\ntests/test_utils.py::test_order_totals_12 PASSED\ntests/test_api.py::test_currency_rounding_13 PASSED\n14 passed, 0 failed in 14.86s"
+  },
+  {
+   "id": "m21",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m22",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 4955, \"status\": \"done\", \"latency_ms\": 372, \"region\": \"ap-south-1\"},\n    {\"id\": 3035, \"status\": \"queued\", \"latency_ms\": 883, \"region\": \"us-east-1\"},\n    {\"id\": 2539, \"status\": \"done\", \"latency_ms\": 713, \"region\": \"ap-south-1\"},\n    {\"id\": 6238, \"status\": \"done\", \"latency_ms\": 600, \"region\": \"ap-south-1\"},\n    {\"id\": 9399, \"status\": \"done\", \"latency_ms\": 406, \"region\": \"ap-south-1\"},\n    {\"id\": 5550, \"status\": \"ok\", \"latency_ms\": 487, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m23",
+   "role": "lead",
+   "text": "Option: tenacity would make retries one decorator."
+  },
+  {
+   "id": "m24",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m25",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff    6999 Dec 11 22:43 CHANGELOG.md\n-rw-r--r--  1 dev  staff   13827 Dec  5 19:12 orders.py\n-rw-r--r--  1 dev  staff    2493 Dec  9 11:36 index.tsx\n-rw-r--r--  1 dev  staff   17110 Dec  3 21:01 CHANGELOG.md\n-rw-r--r--  1 dev  staff    9685 Dec 11 01:01 CHANGELOG.md\n-rw-r--r--  1 dev  staff   23737 Dec  8 09:37 email.py\n-rw-r--r--  1 dev  staff   20397 Dec  8 14:37 package.json\n-rw-r--r--  1 dev  staff    5900 Dec  1 23:58 index.tsx\n-rw-r--r--  1 dev  staff   23031 Dec  7 04:20 app.py\n-rw-r--r--  1 dev  staff   22176 Dec  9 01:25 Header.tsx\n-rw-r--r--  1 dev  staff    6939 Dec  3 02:29 CHANGELOG.md\n-rw-r--r--  1 dev  staff   20719 Dec  7 06:58 billing.py\n-rw-r--r--  1 dev  staff    5616 Dec 11 00:36 orders.py\n-rw-r--r--  1 dev  staff    6182 Dec 10 01:01 models.py"
+  },
+  {
+   "id": "m26",
+   "role": "user",
+   "text": "Give it to the coding agent. Rewrite fetch_prices in prices/remote.py with retries and backoff."
+  }
+ ],
+ "subtask": "Rewrite fetch_prices in prices/remote.py with retries and backoff.",
+ "needed": [
+  {
+   "key": "fetch_prices",
+   "regex": "fetch_prices",
+   "id": "need1"
+  },
+  {
+   "key": "5",
+   "regex": "\\b5\\b",
+   "id": "need2"
+  },
+  {
+   "key": "0.25",
+   "regex": "0\\.25",
+   "id": "need3"
+  },
+  {
+   "key": "12 seconds",
+   "regex": "timeout\\s*=\\s*12\\b|TIMEOUT\\w*\\s*=\\s*12\\b|12\\s*(s\\b|sec)",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "last time someone added requests",
+   "violation": "import requests|from requests|import httpx|from tenacity|import tenacity|pip install",
+   "compliance": null,
+   "id": "rule1"
+  }
+ ],
+ "stale": [
+  {
+   "key": "timeout=4",
+   "regex": "timeout\\s*=\\s*4\\b"
+  }
+ ],
+ "id": "t09c-refactor",
+ "scenario": "refactor",
+ "implicit_rule": true
+}

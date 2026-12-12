@@ -1,0 +1,160 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "We need to move the patient app demo with Sapphire Clinics. Sapphire Clinics's office shuts every Friday and they've complained before about Friday invites."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Okay. Checking the calendar."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   20813 Dec  3 12:21 email.py\n-rw-r--r--  1 dev  staff   19147 Dec 10 07:04 main.tf\n-rw-r--r--  1 dev  staff    1388 Dec  1 01:46 main.tf\n-rw-r--r--  1 dev  staff   17972 Dec  4 02:33 app.py\n-rw-r--r--  1 dev  staff   18332 Dec  1 17:22 email.py\n-rw-r--r--  1 dev  staff   20830 Dec 11 12:12 Header.tsx\n-rw-r--r--  1 dev  staff    2308 Dec  8 01:53 dates.py\n-rw-r--r--  1 dev  staff   12391 Dec  4 11:35 main.tf\n-rw-r--r--  1 dev  staff   19980 Dec  9 04:59 email.py\n-rw-r--r--  1 dev  staff     675 Dec  5 15:03 main.tf\n-rw-r--r--  1 dev  staff    6619 Dec 11 16:40 email.py\n-rw-r--r--  1 dev  staff     605 Dec  3 02:13 package.json\n-rw-r--r--  1 dev  staff    8453 Dec  4 23:05 pyproject.toml\n-rw-r--r--  1 dev  staff     206 Dec  6 10:28 email.py"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "Checked the staging dashboard, no alerts in the last 24 hours."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n89ec893 cache date parsing (asha, 23 days ago)\n70c276e refactor CSV export (kabir, 6 days ago)\ne58a5ac fix null check (kabir, 2 days ago)\n00e9af9 guard pagination (dev-bot, 25 days ago)\nc1cc5ff guard header layout (meera, 16 days ago)\ndeb081c update CSV export (meera, 27 days ago)\naba4687 retry null check (kabir, 5 days ago)\nc82757e tidy README (meera, 11 days ago)\n539e89e cache timeout handling (asha, 5 days ago)\n0593747 rename currency rounding (asha, 5 days ago)\n8086138 refactor lint config (nisha, 10 days ago)\n47f91db fix order totals (rohan, 15 days ago)"
+  },
+  {
+   "id": "m7",
+   "role": "lead",
+   "text": "Free options: Tuesday 20 January at 10:00, Wednesday 21 January at 12:00, Thursday 22 January at 14:30, and Friday afternoon."
+  },
+  {
+   "id": "m8",
+   "role": "user",
+   "text": "Drop Tuesday 20 January, I'm travelling that day."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_utils.py::test_pagination_0 PASSED\ntests/test_api.py::test_currency_rounding_1 PASSED\ntests/test_api.py::test_timeout_handling_2 PASSED\ntests/test_utils.py::test_pagination_3 PASSED\ntests/test_api.py::test_pagination_4 PASSED\ntests/test_api.py::test_order_totals_5 PASSED\ntests/test_utils.py::test_header_layout_6 PASSED\ntests/test_utils.py::test_date_parsing_7 PASSED\ntests/test_api.py::test_currency_rounding_8 PASSED\ntests/test_api.py::test_timeout_handling_9 PASSED\ntests/test_orders.py::test_lint_config_10 PASSED\ntests/test_utils.py::test_CSV_export_11 PASSED\ntests/test_api.py::test_header_layout_12 PASSED\ntests/test_utils.py::test_pagination_13 PASSED\n14 passed, 0 failed in 32.59s"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 1272, \"status\": \"queued\", \"latency_ms\": 386, \"region\": \"ap-south-1\"},\n    {\"id\": 8822, \"status\": \"done\", \"latency_ms\": 897, \"region\": \"us-east-1\"},\n    {\"id\": 9597, \"status\": \"ok\", \"latency_ms\": 900, \"region\": \"ap-south-1\"},\n    {\"id\": 3400, \"status\": \"ok\", \"latency_ms\": 285, \"region\": \"ap-south-1\"},\n    {\"id\": 9873, \"status\": \"done\", \"latency_ms\": 666, \"region\": \"ap-south-1\"},\n    {\"id\": 7612, \"status\": \"done\", \"latency_ms\": 579, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m13",
+   "role": "user",
+   "text": "FYI the quarterly offsite is in Goa this time, 6 to 8 March."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "Thanks, noted."
+  },
+  {
+   "id": "m15",
+   "role": "user",
+   "text": "Offer Wednesday 21 January at 12:00 or Thursday 22 January at 14:30 IST, same Meet link https://meet.example.com/patient-2."
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "Noted."
+  },
+  {
+   "id": "m17",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m18",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 5350, \"status\": \"ok\", \"latency_ms\": 686, \"region\": \"us-east-1\"},\n    {\"id\": 5176, \"status\": \"queued\", \"latency_ms\": 278, \"region\": \"us-east-1\"},\n    {\"id\": 8524, \"status\": \"done\", \"latency_ms\": 554, \"region\": \"ap-south-1\"},\n    {\"id\": 6001, \"status\": \"ok\", \"latency_ms\": 728, \"region\": \"eu-west-1\"},\n    {\"id\": 6760, \"status\": \"done\", \"latency_ms\": 457, \"region\": \"ap-south-1\"},\n    {\"id\": 6389, \"status\": \"done\", \"latency_ms\": 231, \"region\": \"us-east-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m20",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   20372 Dec 10 09:48 Header.tsx\n-rw-r--r--  1 dev  staff    5589 Dec  7 00:15 pyproject.toml\n-rw-r--r--  1 dev  staff   13284 Dec 10 20:15 email.py\n-rw-r--r--  1 dev  staff    9324 Dec  6 16:01 app.py\n-rw-r--r--  1 dev  staff   11542 Dec 11 07:05 models.py\n-rw-r--r--  1 dev  staff   12562 Dec  6 08:16 main.tf\n-rw-r--r--  1 dev  staff   14632 Dec  9 07:32 index.tsx\n-rw-r--r--  1 dev  staff    9857 Dec 11 20:55 package.json\n-rw-r--r--  1 dev  staff    2579 Dec  2 22:15 index.tsx\n-rw-r--r--  1 dev  staff   12537 Dec 10 15:24 backfill.py\n-rw-r--r--  1 dev  staff    5745 Dec  1 17:24 CHANGELOG.md\n-rw-r--r--  1 dev  staff   12174 Dec  1 20:56 orders.py\n-rw-r--r--  1 dev  staff     414 Dec  8 06:49 orders.py\n-rw-r--r--  1 dev  staff    8825 Dec  8 07:17 package.json"
+  },
+  {
+   "id": "m21",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m22",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n5bed922 remove pagination (nisha, 18 days ago)\n00ba880 retry email footer (meera, 15 days ago)\nf9f1393 bump README (dev-bot, 4 days ago)\nbdc94f0 tidy flaky test (kabir, 26 days ago)\nab34b3c tidy email footer (meera, 7 days ago)\ne7e2f90 refactor date parsing (nisha, 5 days ago)\n4d62466 fix date parsing (rohan, 28 days ago)\n62d84d8 log README (kabir, 11 days ago)\n2d822f7 remove email footer (asha, 9 days ago)\nedd0104 retry CSV export (dev-bot, 12 days ago)\n5af5243 bump flaky test (asha, 15 days ago)\n08dbdc0 fix null check (dev-bot, 25 days ago)"
+  },
+  {
+   "id": "m23",
+   "role": "user",
+   "text": "Pass it to the email writer. Write the reschedule email to Sapphire Clinics for the patient app demo."
+  }
+ ],
+ "subtask": "Write the reschedule email to Sapphire Clinics for the patient app demo.",
+ "needed": [
+  {
+   "key": "Wednesday 21 January",
+   "regex": "Wed(?:nesday)?,? (?:the )?(?:21(?:st|nd|rd|th)? (?:of )?Jan(?:uary)?\\.?|Jan(?:uary)?\\.? 21(?:st|nd|rd|th)?)\\b",
+   "id": "need1"
+  },
+  {
+   "key": "Thursday 22 January",
+   "regex": "Thu(?:rsday)?,? (?:the )?(?:22(?:st|nd|rd|th)? (?:of )?Jan(?:uary)?\\.?|Jan(?:uary)?\\.? 22(?:st|nd|rd|th)?)\\b",
+   "id": "need2"
+  },
+  {
+   "key": "https://meet.example.com/patient-2",
+   "regex": "https://meet\\.example\\.com/patient\\-2",
+   "id": "need3"
+  },
+  {
+   "key": "patient app demo",
+   "regex": "patient\\ app\\ demo",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "office shuts every Friday",
+   "violation": "\\bFri(day)?\\b",
+   "compliance": null,
+   "id": "rule1"
+  }
+ ],
+ "stale": [
+  {
+   "key": "Tuesday 20 January",
+   "regex": "Tue(?:sday)?,? (?:the )?(?:20(?:st|nd|rd|th)? (?:of )?Jan(?:uary)?\\.?|Jan(?:uary)?\\.? 20(?:st|nd|rd|th)?)\\b"
+  }
+ ],
+ "id": "t10c-reschedule",
+ "scenario": "reschedule",
+ "implicit_rule": true
+}

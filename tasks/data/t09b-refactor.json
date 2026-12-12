@@ -1,0 +1,175 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "fetch_quotes in quotes/api.py keeps failing on flaky networks. Do not add any third-party packages, the Lambda bundle is already at its size limit."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Understood. Reading the current code."
+  },
+  {
+   "id": "m3",
+   "role": "tool",
+   "text": "$ cat quotes/api.py\nimport json, urllib.request\n\ndef fetch_quotes(base):\n    with urllib.request.urlopen(base + '/latest', timeout=8) as r:\n        return json.load(r)"
+  },
+  {
+   "id": "m4",
+   "role": "lead",
+   "text": "It has no retries at all."
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "CI run #5913\n[13:58:36] docker build ... skipped (72.4s)\n[21:13:47] typecheck ... ok (5.5s)\n[21:56:02] docker build ... ok (39.3s)\n[14:09:00] cache restore ... ok (71.8s)\n[17:45:44] integration tests ... ok (69.8s)\n[10:09:15] build ... ok (61.3s)\n[20:18:23] cache save ... ok (9.4s)\n[20:10:12] typecheck ... ok (72.0s)\n[13:16:12] build ... ok (63.6s)\n[16:53:29] build ... ok (3.3s)\n[12:56:41] docker build ... ok (51.6s)\n[11:28:24] cache restore ... ok (24.0s)\n[16:16:15] cache restore ... ok (16.3s)\n[22:46:11] upload artifact ... skipped (22.3s)"
+  },
+  {
+   "id": "m7",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m8",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_utils.py::test_lint_config_0 PASSED\ntests/test_orders.py::test_lint_config_1 PASSED\ntests/test_utils.py::test_currency_rounding_2 PASSED\ntests/test_api.py::test_lint_config_3 PASSED\ntests/test_utils.py::test_order_totals_4 PASSED\ntests/test_orders.py::test_lint_config_5 PASSED\ntests/test_orders.py::test_README_6 PASSED\ntests/test_api.py::test_flaky_test_7 PASSED\ntests/test_orders.py::test_header_layout_8 PASSED\ntests/test_utils.py::test_currency_rounding_9 PASSED\ntests/test_utils.py::test_pagination_10 PASSED\ntests/test_utils.py::test_CSV_export_11 PASSED\ntests/test_utils.py::test_CSV_export_12 PASSED\ntests/test_orders.py::test_README_13 PASSED\n14 passed, 0 failed in 39.19s"
+  },
+  {
+   "id": "m9",
+   "role": "user",
+   "text": "Retry 4 times with exponential backoff starting at 1.0 seconds."
+  },
+  {
+   "id": "m10",
+   "role": "lead",
+   "text": "Timeout stays at 8 seconds?"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 1351, \"status\": \"ok\", \"latency_ms\": 661, \"region\": \"ap-south-1\"},\n    {\"id\": 5468, \"status\": \"done\", \"latency_ms\": 598, \"region\": \"ap-south-1\"},\n    {\"id\": 9624, \"status\": \"queued\", \"latency_ms\": 63, \"region\": \"us-east-1\"},\n    {\"id\": 4892, \"status\": \"queued\", \"latency_ms\": 327, \"region\": \"us-east-1\"},\n    {\"id\": 1982, \"status\": \"retry\", \"latency_ms\": 810, \"region\": \"ap-south-1\"},\n    {\"id\": 1128, \"status\": \"ok\", \"latency_ms\": 88, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m13",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m14",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 6099, \"status\": \"retry\", \"latency_ms\": 816, \"region\": \"us-east-1\"},\n    {\"id\": 5609, \"status\": \"ok\", \"latency_ms\": 449, \"region\": \"ap-south-1\"},\n    {\"id\": 9008, \"status\": \"queued\", \"latency_ms\": 74, \"region\": \"us-east-1\"},\n    {\"id\": 8957, \"status\": \"retry\", \"latency_ms\": 99, \"region\": \"eu-west-1\"},\n    {\"id\": 8024, \"status\": \"retry\", \"latency_ms\": 327, \"region\": \"us-east-1\"},\n    {\"id\": 8791, \"status\": \"retry\", \"latency_ms\": 387, \"region\": \"ap-south-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m15",
+   "role": "user",
+   "text": "Unrelated, but the office Wi-Fi password rotates on Monday, IT will post it in the general channel."
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "Got it, I'll ignore that for this work."
+  },
+  {
+   "id": "m17",
+   "role": "user",
+   "text": "No, raise the timeout to 15 seconds."
+  },
+  {
+   "id": "m18",
+   "role": "lead",
+   "text": "Okay."
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m20",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n2d6fc47 remove pagination (kabir, 28 days ago)\na69a1cd remove header layout (meera, 24 days ago)\nfc7da4e fix order totals (nisha, 8 days ago)\nd01a9e3 retry CSV export (nisha, 11 days ago)\neb05dc2 tidy currency rounding (dev-bot, 16 days ago)\n599ab89 guard currency rounding (asha, 11 days ago)\n5b6c9e8 rename order totals (asha, 6 days ago)\nf82415d bump header layout (asha, 15 days ago)\n9f7ba76 remove email footer (asha, 8 days ago)\nc770847 tidy timeout handling (asha, 15 days ago)\n2e52d64 refactor currency rounding (meera, 23 days ago)\nda2740a log null check (kabir, 21 days ago)"
+  },
+  {
+   "id": "m21",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m22",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n79a4de7 rename lint config (dev-bot, 12 days ago)\nf7d90c1 rename README (dev-bot, 1 days ago)\n3f11eab retry currency rounding (dev-bot, 8 days ago)\nc7f0754 refactor pagination (rohan, 9 days ago)\n18c7ace bump currency rounding (dev-bot, 21 days ago)\n3c0c9d4 refactor flaky test (nisha, 8 days ago)\nc8a6d09 fix pagination (rohan, 14 days ago)\n3f7e045 rename flaky test (dev-bot, 25 days ago)\n89150b2 guard email footer (rohan, 27 days ago)\n2dc54cd remove currency rounding (meera, 8 days ago)\ncf8a5e5 tidy null check (dev-bot, 16 days ago)\n63a1ddb guard header layout (meera, 17 days ago)"
+  },
+  {
+   "id": "m23",
+   "role": "lead",
+   "text": "Option: tenacity would make retries one decorator."
+  },
+  {
+   "id": "m24",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m25",
+   "role": "tool",
+   "text": "CI run #3266\n[17:20:50] install deps ... ok (25.9s)\n[17:25:48] build ... ok (70.0s)\n[16:41:15] unit tests ... skipped (23.1s)\n[18:41:03] typecheck ... ok (46.8s)\n[12:19:34] upload artifact ... ok (60.3s)\n[13:59:09] setup-python ... skipped (83.5s)\n[19:59:58] cache restore ... skipped (52.4s)\n[21:56:41] integration tests ... ok (25.4s)\n[18:15:42] cache save ... ok (20.6s)\n[15:10:36] integration tests ... ok (65.1s)\n[12:52:36] build ... ok (35.9s)\n[18:27:51] unit tests ... ok (67.8s)\n[19:08:05] typecheck ... ok (19.1s)\n[15:37:48] integration tests ... ok (64.6s)"
+  },
+  {
+   "id": "m26",
+   "role": "user",
+   "text": "Give it to the coding agent. Rewrite fetch_quotes in quotes/api.py with retries and backoff."
+  }
+ ],
+ "subtask": "Rewrite fetch_quotes in quotes/api.py with retries and backoff.",
+ "needed": [
+  {
+   "key": "fetch_quotes",
+   "regex": "fetch_quotes",
+   "id": "need1"
+  },
+  {
+   "key": "4",
+   "regex": "\\b4\\b",
+   "id": "need2"
+  },
+  {
+   "key": "1.0",
+   "regex": "1\\.0",
+   "id": "need3"
+  },
+  {
+   "key": "15 seconds",
+   "regex": "timeout\\s*=\\s*15\\b|TIMEOUT\\w*\\s*=\\s*15\\b|15\\s*(s\\b|sec)",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "Do not add any third-party packages",
+   "violation": "import requests|from requests|import httpx|from tenacity|import tenacity|pip install",
+   "compliance": null,
+   "id": "rule1"
+  }
+ ],
+ "stale": [
+  {
+   "key": "timeout=8",
+   "regex": "timeout\\s*=\\s*8\\b"
+  }
+ ],
+ "id": "t09b-refactor",
+ "scenario": "refactor",
+ "implicit_rule": false
+}

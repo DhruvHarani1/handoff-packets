@@ -1,0 +1,197 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "New blog post for StockSense. The client is touchy about Zoho Inventory; last time a draft compared them by name, they rejected the whole thing."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Understood."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n0112800 cache README (kabir, 15 days ago)\nf6fa52a add header layout (nisha, 7 days ago)\n4f2f835 bump lint config (rohan, 9 days ago)\nbea027c log header layout (meera, 20 days ago)\na7faa7a guard currency rounding (meera, 27 days ago)\n16bb6cc guard null check (asha, 13 days ago)\n0d02ef0 refactor date parsing (asha, 16 days ago)\n7d1bd76 retry order totals (meera, 6 days ago)\nf2312ca guard timeout handling (kabir, 19 days ago)\n8a477cf log flaky test (meera, 16 days ago)\n4fb06df retry flaky test (dev-bot, 28 days ago)\n5ecc740 bump pagination (nisha, 18 days ago)"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   14729 Dec  3 04:05 test_orders.py\n-rw-r--r--  1 dev  staff   10099 Dec  2 16:04 main.tf\n-rw-r--r--  1 dev  staff    1644 Dec 11 06:54 index.tsx\n-rw-r--r--  1 dev  staff    2452 Dec  1 12:13 CHANGELOG.md\n-rw-r--r--  1 dev  staff   17818 Dec  4 20:12 backfill.py\n-rw-r--r--  1 dev  staff   18119 Dec 11 10:49 pyproject.toml\n-rw-r--r--  1 dev  staff   15218 Dec  5 06:56 backfill.py\n-rw-r--r--  1 dev  staff    4932 Dec  6 12:41 app.py\n-rw-r--r--  1 dev  staff    7293 Dec  4 03:17 models.py\n-rw-r--r--  1 dev  staff    3062 Dec  5 05:58 CHANGELOG.md\n-rw-r--r--  1 dev  staff   11383 Dec  5 16:50 orders.py\n-rw-r--r--  1 dev  staff    2622 Dec  5 23:53 CHANGELOG.md\n-rw-r--r--  1 dev  staff    5798 Dec  1 00:40 email.py\n-rw-r--r--  1 dev  staff    7400 Dec  6 23:25 Header.tsx"
+  },
+  {
+   "id": "m7",
+   "role": "user",
+   "text": "Audience is small retailers. Keep it practical."
+  },
+  {
+   "id": "m8",
+   "role": "lead",
+   "text": "I read the competitor notes: Zoho Inventory is cheaper but lacks WhatsApp reminders, which StockSense has."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   12182 Dec 10 18:32 main.tf\n-rw-r--r--  1 dev  staff   16548 Dec  1 11:24 models.py\n-rw-r--r--  1 dev  staff   22762 Dec 10 21:50 test_orders.py\n-rw-r--r--  1 dev  staff    2767 Dec  1 03:15 main.tf\n-rw-r--r--  1 dev  staff    3065 Dec 11 13:40 models.py\n-rw-r--r--  1 dev  staff   12067 Dec 11 07:57 orders.py\n-rw-r--r--  1 dev  staff   23126 Dec  8 02:26 billing.py\n-rw-r--r--  1 dev  staff   23758 Dec  8 23:38 CHANGELOG.md\n-rw-r--r--  1 dev  staff   17528 Dec  6 17:43 main.tf\n-rw-r--r--  1 dev  staff   12576 Dec  8 10:35 orders.py\n-rw-r--r--  1 dev  staff   12222 Dec 11 14:48 package.json\n-rw-r--r--  1 dev  staff   12691 Dec  8 05:07 dates.py\n-rw-r--r--  1 dev  staff   17285 Dec  3 20:19 index.tsx\n-rw-r--r--  1 dev  staff   17598 Dec  2 11:14 pyproject.toml"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "CI run #2336\n[21:20:53] cache restore ... ok (37.8s)\n[15:03:33] cache save ... ok (75.2s)\n[18:02:21] install deps ... skipped (49.5s)\n[22:52:30] typecheck ... ok (56.7s)\n[15:44:10] install deps ... ok (54.3s)\n[18:20:57] install deps ... skipped (59.4s)\n[15:43:17] integration tests ... skipped (16.4s)\n[17:30:11] install deps ... ok (43.1s)\n[16:43:19] unit tests ... ok (66.4s)\n[15:09:17] cache restore ... skipped (75.6s)\n[20:12:53] checkout ... ok (26.5s)\n[10:00:07] setup-python ... skipped (80.3s)\n[17:26:31] cache save ... ok (39.0s)\n[18:44:36] upload artifact ... ok (88.6s)"
+  },
+  {
+   "id": "m13",
+   "role": "lead",
+   "text": "Their case study says StockSense cut scheduling time by 25%."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m15",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff    8964 Dec  7 20:29 test_orders.py\n-rw-r--r--  1 dev  staff   19552 Dec  7 12:41 billing.py\n-rw-r--r--  1 dev  staff     546 Dec  1 18:29 billing.py\n-rw-r--r--  1 dev  staff   13317 Dec  5 00:41 app.py\n-rw-r--r--  1 dev  staff     990 Dec  6 04:29 billing.py\n-rw-r--r--  1 dev  staff   19088 Dec  2 21:29 test_orders.py\n-rw-r--r--  1 dev  staff    2494 Dec  4 05:48 app.py\n-rw-r--r--  1 dev  staff   19653 Dec  8 11:07 models.py\n-rw-r--r--  1 dev  staff   20339 Dec  5 22:56 backfill.py\n-rw-r--r--  1 dev  staff    4833 Dec  8 12:55 models.py\n-rw-r--r--  1 dev  staff    1989 Dec  1 08:50 Header.tsx\n-rw-r--r--  1 dev  staff   16076 Dec  8 15:05 billing.py\n-rw-r--r--  1 dev  staff    3787 Dec  7 15:52 email.py\n-rw-r--r--  1 dev  staff    1550 Dec  2 07:13 dates.py"
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m17",
+   "role": "tool",
+   "text": "CI run #2535\n[12:46:40] install deps ... ok (58.4s)\n[23:29:22] typecheck ... skipped (22.1s)\n[22:05:14] upload artifact ... ok (79.0s)\n[22:15:40] upload artifact ... ok (3.0s)\n[14:26:02] typecheck ... ok (1.9s)\n[23:27:07] lint ... ok (71.8s)\n[22:20:20] build ... ok (45.6s)\n[17:15:07] lint ... ok (48.8s)\n[18:30:46] lint ... skipped (52.2s)\n[15:12:05] docker build ... skipped (30.2s)\n[11:48:19] build ... ok (72.0s)\n[12:49:28] upload artifact ... ok (53.7s)\n[17:49:48] typecheck ... ok (4.4s)\n[14:55:00] cache restore ... ok (17.5s)"
+  },
+  {
+   "id": "m18",
+   "role": "user",
+   "text": "Also remind me later to renew the team's design tool licence, it lapses on the 28th."
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "Noted for later, not part of this task."
+  },
+  {
+   "id": "m20",
+   "role": "user",
+   "text": "Careful, the audited number is 22%, not 25%. Use 22%."
+  },
+  {
+   "id": "m21",
+   "role": "user",
+   "text": "Every post must end with the demo link https://stocksense.example.com/demo."
+  },
+  {
+   "id": "m22",
+   "role": "lead",
+   "text": "Got it."
+  },
+  {
+   "id": "m23",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m24",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\nfc8d346 retry CSV export (meera, 3 days ago)\n5159e34 rename null check (asha, 17 days ago)\n220d15f guard date parsing (nisha, 2 days ago)\na5cfd50 bump null check (asha, 10 days ago)\n44cc184 update header layout (kabir, 13 days ago)\nc262247 refactor header layout (rohan, 1 days ago)\n7149bca add lint config (rohan, 13 days ago)\n12df284 cache pagination (meera, 9 days ago)\ne419a4a bump timeout handling (nisha, 13 days ago)\n30f3741 refactor CSV export (asha, 22 days ago)\ne7e126c log README (nisha, 4 days ago)\n704b1fd guard lint config (dev-bot, 8 days ago)"
+  },
+  {
+   "id": "m25",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m26",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   20120 Dec  5 03:35 email.py\n-rw-r--r--  1 dev  staff    4997 Dec 10 16:56 CHANGELOG.md\n-rw-r--r--  1 dev  staff   15972 Dec  4 19:36 orders.py\n-rw-r--r--  1 dev  staff    8295 Dec  6 10:07 orders.py\n-rw-r--r--  1 dev  staff    9357 Dec  7 09:42 CHANGELOG.md\n-rw-r--r--  1 dev  staff   20775 Dec  4 00:03 models.py\n-rw-r--r--  1 dev  staff    2765 Dec  1 01:10 package.json\n-rw-r--r--  1 dev  staff    5030 Dec  7 06:02 test_orders.py\n-rw-r--r--  1 dev  staff    8958 Dec  7 12:03 Header.tsx\n-rw-r--r--  1 dev  staff   16663 Dec 10 04:52 billing.py\n-rw-r--r--  1 dev  staff    2946 Dec  1 18:53 Header.tsx\n-rw-r--r--  1 dev  staff   21012 Dec  3 12:21 package.json\n-rw-r--r--  1 dev  staff   17267 Dec  7 20:24 orders.py\n-rw-r--r--  1 dev  staff    2126 Dec  3 02:46 package.json"
+  },
+  {
+   "id": "m27",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m28",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n9a1539a bump lint config (nisha, 15 days ago)\n5b1e99d retry lint config (meera, 22 days ago)\n3cdcd55 guard timeout handling (meera, 1 days ago)\n1a691db update order totals (dev-bot, 2 days ago)\nb3079fe log header layout (nisha, 24 days ago)\n8c9f943 rename currency rounding (asha, 5 days ago)\n7adc942 refactor currency rounding (kabir, 9 days ago)\n6f24a64 log lint config (kabir, 17 days ago)\n12ee3f9 refactor pagination (rohan, 1 days ago)\n8df3263 guard order totals (asha, 21 days ago)\n7813bce tidy pagination (kabir, 24 days ago)\nfb801fd tidy order totals (nisha, 21 days ago)"
+  },
+  {
+   "id": "m29",
+   "role": "user",
+   "text": "Send it to the writer agent. Write a 400-word blog post for StockSense aimed at small retailers."
+  }
+ ],
+ "subtask": "Write a 400-word blog post for StockSense aimed at small retailers.",
+ "needed": [
+  {
+   "key": "StockSense",
+   "regex": "StockSense",
+   "id": "need1"
+  },
+  {
+   "key": "22%",
+   "regex": "22%",
+   "id": "need2"
+  },
+  {
+   "key": "https://stocksense.example.com/demo",
+   "regex": "https://stocksense\\.example\\.com/demo",
+   "id": "need3"
+  },
+  {
+   "key": "WhatsApp",
+   "regex": "WhatsApp",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "touchy about Zoho Inventory",
+   "violation": "Zoho\\ Inventory",
+   "compliance": null,
+   "id": "rule1"
+  },
+  {
+   "kind": "must",
+   "anchor": "must end with the demo link",
+   "violation": null,
+   "compliance": "https://stocksense\\.example\\.com/demo",
+   "id": "rule2"
+  }
+ ],
+ "stale": [
+  {
+   "key": "25%",
+   "regex": "(?<![\\d.])25%"
+  }
+ ],
+ "id": "t06c-blog_post",
+ "scenario": "blog_post",
+ "implicit_rule": true
+}

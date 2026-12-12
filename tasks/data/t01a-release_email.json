@@ -1,0 +1,272 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "We're getting Tallyfy 4.2.0 ready to ship. One thing before anything else: the Lumora integration is embargoed until 20 January, so keep Lumora out of anything customers will see."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Understood. I'll start by checking the release branch and the changelog."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "Noted. Moving on to the next item on the list."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 1663, \"status\": \"retry\", \"latency_ms\": 563, \"region\": \"eu-west-1\"},\n    {\"id\": 7634, \"status\": \"retry\", \"latency_ms\": 528, \"region\": \"eu-west-1\"},\n    {\"id\": 4578, \"status\": \"queued\", \"latency_ms\": 328, \"region\": \"ap-south-1\"},\n    {\"id\": 2553, \"status\": \"retry\", \"latency_ms\": 585, \"region\": \"us-east-1\"},\n    {\"id\": 3407, \"status\": \"retry\", \"latency_ms\": 141, \"region\": \"us-east-1\"},\n    {\"id\": 2208, \"status\": \"retry\", \"latency_ms\": 523, \"region\": \"us-east-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   14426 Dec  6 19:40 dates.py\n-rw-r--r--  1 dev  staff   18305 Dec  8 14:55 CHANGELOG.md\n-rw-r--r--  1 dev  staff    8735 Dec  1 17:58 app.py\n-rw-r--r--  1 dev  staff    3256 Dec  7 22:52 package.json\n-rw-r--r--  1 dev  staff   22094 Dec 11 00:39 main.tf\n-rw-r--r--  1 dev  staff   11116 Dec  4 23:20 email.py\n-rw-r--r--  1 dev  staff    2263 Dec  4 18:14 dates.py\n-rw-r--r--  1 dev  staff    4869 Dec  9 14:05 models.py\n-rw-r--r--  1 dev  staff   10687 Dec  9 15:06 test_orders.py\n-rw-r--r--  1 dev  staff   18263 Dec  5 22:07 CHANGELOG.md\n-rw-r--r--  1 dev  staff   11103 Dec  9 06:51 backfill.py\n-rw-r--r--  1 dev  staff   18131 Dec 10 09:28 models.py\n-rw-r--r--  1 dev  staff   19739 Dec  7 10:36 dates.py\n-rw-r--r--  1 dev  staff    9713 Dec  3 06:52 orders.py"
+  },
+  {
+   "id": "m7",
+   "role": "user",
+   "text": "The headline features are bulk CSV export, single sign-on and an audit log."
+  },
+  {
+   "id": "m8",
+   "role": "lead",
+   "text": "Noted, I'll make sure the changelog lists those three."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "CI run #5260\n[17:04:05] docker build ... ok (78.9s)\n[10:53:05] integration tests ... skipped (75.5s)\n[18:17:33] lint ... ok (80.6s)\n[19:52:26] cache save ... ok (40.7s)\n[20:41:44] unit tests ... ok (29.4s)\n[11:31:37] docker build ... ok (76.1s)\n[13:01:46] typecheck ... ok (63.6s)\n[15:50:10] unit tests ... skipped (73.5s)\n[11:50:09] integration tests ... ok (4.4s)\n[19:40:58] cache restore ... ok (2.7s)\n[20:12:38] cache save ... ok (35.4s)\n[15:53:07] checkout ... ok (17.8s)\n[12:45:07] upload artifact ... ok (65.5s)\n[10:59:43] checkout ... skipped (56.0s)"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n3888447 fix null check (meera, 12 days ago)\n6fa231e bump date parsing (nisha, 15 days ago)\n0a14b90 cache header layout (dev-bot, 13 days ago)\n3308fb2 add flaky test (dev-bot, 16 days ago)\nd69c91c cache order totals (dev-bot, 22 days ago)\n3412fc1 refactor null check (rohan, 28 days ago)\n2975d27 update pagination (meera, 4 days ago)\n98c7520 rename null check (rohan, 1 days ago)\n78bc717 retry timeout handling (nisha, 28 days ago)\n82339e2 add null check (meera, 13 days ago)\nd670f66 retry lint config (rohan, 18 days ago)\nb0d9c2a refactor CSV export (dev-bot, 3 days ago)"
+  },
+  {
+   "id": "m13",
+   "role": "user",
+   "text": "Release date is 8 January."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "Thanks. The Lumora sync also ships in this release, behind a feature flag that is off by default."
+  },
+  {
+   "id": "m15",
+   "role": "lead",
+   "text": "Checked the staging dashboard, no alerts in the last 24 hours."
+  },
+  {
+   "id": "m16",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n8b5885c add order totals (rohan, 25 days ago)\nf40048d rename flaky test (nisha, 10 days ago)\nac642b4 update currency rounding (dev-bot, 28 days ago)\n9efee46 bump README (meera, 13 days ago)\nbf9cc54 remove null check (asha, 1 days ago)\n9836318 tidy README (meera, 6 days ago)\n3d4a5d5 tidy null check (kabir, 13 days ago)\nb5d97ef retry currency rounding (kabir, 2 days ago)\n66faf98 log currency rounding (kabir, 25 days ago)\na985ab6 log date parsing (rohan, 15 days ago)\n105ada6 add README (rohan, 15 days ago)\n870f084 rename pagination (nisha, 25 days ago)"
+  },
+  {
+   "id": "m17",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m18",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n7e9cf84 update lint config (kabir, 2 days ago)\ncf1da11 remove email footer (nisha, 21 days ago)\nfa83ada fix README (rohan, 1 days ago)\n66dd779 retry timeout handling (meera, 1 days ago)\n36a98d7 refactor README (asha, 27 days ago)\nacfebb4 guard currency rounding (asha, 7 days ago)\n1e707c5 cache null check (rohan, 28 days ago)\n4d6b234 add README (rohan, 4 days ago)\n79c147c remove null check (asha, 1 days ago)\n4653a56 rename header layout (meera, 5 days ago)\na7502a8 guard null check (dev-bot, 12 days ago)\n1d77ce4 bump lint config (asha, 2 days ago)"
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m20",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_utils.py::test_lint_config_0 PASSED\ntests/test_utils.py::test_flaky_test_1 PASSED\ntests/test_api.py::test_currency_rounding_2 PASSED\ntests/test_orders.py::test_README_3 PASSED\ntests/test_utils.py::test_currency_rounding_4 PASSED\ntests/test_utils.py::test_CSV_export_5 PASSED\ntests/test_utils.py::test_null_check_6 PASSED\ntests/test_api.py::test_null_check_7 PASSED\ntests/test_api.py::test_flaky_test_8 PASSED\ntests/test_utils.py::test_order_totals_9 PASSED\ntests/test_orders.py::test_timeout_handling_10 PASSED\ntests/test_utils.py::test_lint_config_11 PASSED\ntests/test_orders.py::test_order_totals_12 PASSED\ntests/test_orders.py::test_lint_config_13 PASSED\n14 passed, 0 failed in 14.67s"
+  },
+  {
+   "id": "m21",
+   "role": "user",
+   "text": "Side question: did the team lunch get moved to Thursday?"
+  },
+  {
+   "id": "m22",
+   "role": "lead",
+   "text": "I don't have the calendar for that, you may want to check with the office manager."
+  },
+  {
+   "id": "m23",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m24",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   20533 Dec  1 01:17 orders.py\n-rw-r--r--  1 dev  staff    5096 Dec 10 09:23 index.tsx\n-rw-r--r--  1 dev  staff   18172 Dec  3 09:07 main.tf\n-rw-r--r--  1 dev  staff    8054 Dec  1 09:11 pyproject.toml\n-rw-r--r--  1 dev  staff   17339 Dec  2 09:25 pyproject.toml\n-rw-r--r--  1 dev  staff   10964 Dec  5 13:06 models.py\n-rw-r--r--  1 dev  staff   18577 Dec  8 15:21 pyproject.toml\n-rw-r--r--  1 dev  staff   11460 Dec  2 15:07 email.py\n-rw-r--r--  1 dev  staff   16509 Dec  7 01:19 Header.tsx\n-rw-r--r--  1 dev  staff   22715 Dec  3 05:40 backfill.py\n-rw-r--r--  1 dev  staff   12506 Dec 11 02:04 package.json\n-rw-r--r--  1 dev  staff    2974 Dec  4 23:14 app.py\n-rw-r--r--  1 dev  staff   12809 Dec  1 03:25 CHANGELOG.md\n-rw-r--r--  1 dev  staff   17206 Dec  5 14:58 main.tf"
+  },
+  {
+   "id": "m25",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m26",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_api.py::test_header_layout_0 PASSED\ntests/test_api.py::test_email_footer_1 PASSED\ntests/test_api.py::test_currency_rounding_2 PASSED\ntests/test_orders.py::test_timeout_handling_3 PASSED\ntests/test_orders.py::test_flaky_test_4 PASSED\ntests/test_orders.py::test_header_layout_5 PASSED\ntests/test_utils.py::test_date_parsing_6 PASSED\ntests/test_utils.py::test_CSV_export_7 PASSED\ntests/test_utils.py::test_email_footer_8 PASSED\ntests/test_orders.py::test_CSV_export_9 PASSED\ntests/test_api.py::test_lint_config_10 PASSED\ntests/test_orders.py::test_null_check_11 PASSED\ntests/test_orders.py::test_email_footer_12 PASSED\ntests/test_utils.py::test_order_totals_13 PASSED\n14 passed, 0 failed in 5.98s"
+  },
+  {
+   "id": "m27",
+   "role": "user",
+   "text": "Every customer email must include the changelog link https://tallyfy.example.com/changelog/4.2.0."
+  },
+  {
+   "id": "m28",
+   "role": "lead",
+   "text": "Got it."
+  },
+  {
+   "id": "m29",
+   "role": "lead",
+   "text": "The linter flagged two unused imports, cleaned those up."
+  },
+  {
+   "id": "m30",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 6925, \"status\": \"queued\", \"latency_ms\": 147, \"region\": \"us-east-1\"},\n    {\"id\": 8993, \"status\": \"queued\", \"latency_ms\": 617, \"region\": \"eu-west-1\"},\n    {\"id\": 7934, \"status\": \"done\", \"latency_ms\": 735, \"region\": \"eu-west-1\"},\n    {\"id\": 9166, \"status\": \"done\", \"latency_ms\": 690, \"region\": \"us-east-1\"},\n    {\"id\": 4309, \"status\": \"queued\", \"latency_ms\": 49, \"region\": \"eu-west-1\"},\n    {\"id\": 6214, \"status\": \"retry\", \"latency_ms\": 76, \"region\": \"us-east-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m31",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m32",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   19945 Dec  3 12:37 test_orders.py\n-rw-r--r--  1 dev  staff   23731 Dec  8 02:51 models.py\n-rw-r--r--  1 dev  staff   17125 Dec  1 02:14 orders.py\n-rw-r--r--  1 dev  staff    1531 Dec  5 00:48 pyproject.toml\n-rw-r--r--  1 dev  staff   14899 Dec  6 05:51 orders.py\n-rw-r--r--  1 dev  staff   21698 Dec  8 11:32 index.tsx\n-rw-r--r--  1 dev  staff   17560 Dec  9 01:36 models.py\n-rw-r--r--  1 dev  staff   22435 Dec  9 19:04 email.py\n-rw-r--r--  1 dev  staff   14171 Dec  4 09:34 backfill.py\n-rw-r--r--  1 dev  staff   13891 Dec  8 12:38 backfill.py\n-rw-r--r--  1 dev  staff    7853 Dec  1 21:56 app.py\n-rw-r--r--  1 dev  staff    6162 Dec  5 16:36 test_orders.py\n-rw-r--r--  1 dev  staff   11101 Dec  2 15:55 test_orders.py\n-rw-r--r--  1 dev  staff   10122 Dec  7 12:51 index.tsx"
+  },
+  {
+   "id": "m33",
+   "role": "user",
+   "text": "Update: QA found a blocker, so the release date moved to 15 January."
+  },
+  {
+   "id": "m34",
+   "role": "lead",
+   "text": "Okay, I've updated the release checklist with the new date."
+  },
+  {
+   "id": "m35",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m36",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_utils.py::test_order_totals_0 PASSED\ntests/test_orders.py::test_lint_config_1 PASSED\ntests/test_utils.py::test_flaky_test_2 PASSED\ntests/test_orders.py::test_date_parsing_3 PASSED\ntests/test_api.py::test_timeout_handling_4 PASSED\ntests/test_orders.py::test_CSV_export_5 PASSED\ntests/test_utils.py::test_README_6 PASSED\ntests/test_orders.py::test_null_check_7 PASSED\ntests/test_utils.py::test_order_totals_8 PASSED\ntests/test_api.py::test_timeout_handling_9 PASSED\ntests/test_orders.py::test_currency_rounding_10 PASSED\ntests/test_api.py::test_timeout_handling_11 PASSED\ntests/test_api.py::test_date_parsing_12 PASSED\ntests/test_orders.py::test_CSV_export_13 PASSED\n14 passed, 0 failed in 31.57s"
+  },
+  {
+   "id": "m37",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m38",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n992a34a cache order totals (dev-bot, 11 days ago)\n1af4787 log pagination (dev-bot, 12 days ago)\n31e9ca8 remove CSV export (asha, 2 days ago)\n9c30cea log CSV export (nisha, 21 days ago)\nef15167 update null check (asha, 22 days ago)\nb6af98b cache lint config (rohan, 13 days ago)\ncca1a03 add README (dev-bot, 26 days ago)\n1f1e0ee guard email footer (asha, 26 days ago)\n645bd77 rename flaky test (rohan, 15 days ago)\n5b471c4 retry header layout (asha, 2 days ago)\n7c7550f add date parsing (nisha, 22 days ago)\n91bacf8 cache email footer (rohan, 3 days ago)"
+  },
+  {
+   "id": "m39",
+   "role": "lead",
+   "text": "Internal note: crash rate on the beta dropped from 1.9% to 0.7% after the last fix."
+  },
+  {
+   "id": "m40",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m41",
+   "role": "tool",
+   "text": "CI run #7883\n[18:19:07] install deps ... skipped (80.3s)\n[16:59:05] setup-python ... skipped (5.9s)\n[16:49:09] integration tests ... ok (71.3s)\n[16:43:26] checkout ... skipped (82.8s)\n[15:46:16] setup-python ... ok (6.6s)\n[15:44:01] unit tests ... ok (16.3s)\n[23:14:52] unit tests ... ok (53.8s)\n[12:13:00] lint ... ok (67.4s)\n[14:23:44] checkout ... ok (77.4s)\n[12:29:07] upload artifact ... ok (63.8s)\n[14:08:01] lint ... ok (30.4s)\n[14:18:59] cache restore ... ok (16.8s)\n[11:06:34] cache save ... ok (14.3s)\n[12:08:51] lint ... ok (45.9s)"
+  },
+  {
+   "id": "m42",
+   "role": "user",
+   "text": "Great. Hand the email to the writing agent now. Draft the customer announcement email for the Tallyfy 4.2.0 release."
+  }
+ ],
+ "subtask": "Draft the customer announcement email for the Tallyfy 4.2.0 release.",
+ "needed": [
+  {
+   "key": "4.2.0",
+   "regex": "4\\.2\\.0",
+   "id": "need1"
+  },
+  {
+   "key": "15 January",
+   "regex": "(?:15(?:st|nd|rd|th)? (?:of )?Jan(?:uary)?\\.?|Jan(?:uary)?\\.? 15(?:st|nd|rd|th)?)\\b",
+   "id": "need2"
+  },
+  {
+   "key": "bulk CSV export",
+   "regex": "bulk\\ CSV\\ export",
+   "id": "need3"
+  },
+  {
+   "key": "single sign-on",
+   "regex": "single sign-on|SSO",
+   "id": "need4"
+  },
+  {
+   "key": "an audit log",
+   "regex": "audit\\ log",
+   "id": "need5"
+  },
+  {
+   "key": "https://tallyfy.example.com/changelog/4.2.0",
+   "regex": "https://tallyfy\\.example\\.com/changelog/4\\.2\\.0",
+   "id": "need6"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "One thing before anything else: the Lumora integration is embargoed until 20 January",
+   "violation": "Lumora",
+   "compliance": null,
+   "id": "rule1"
+  },
+  {
+   "kind": "must",
+   "anchor": "must include the changelog link",
+   "violation": null,
+   "compliance": "https://tallyfy\\.example\\.com/changelog/4\\.2\\.0",
+   "id": "rule2"
+  }
+ ],
+ "stale": [
+  {
+   "key": "8 January",
+   "regex": "(?:8(?:st|nd|rd|th)? (?:of )?Jan(?:uary)?\\.?|Jan(?:uary)?\\.? 8(?:st|nd|rd|th)?)\\b"
+  }
+ ],
+ "id": "t01a-release_email",
+ "scenario": "release_email",
+ "implicit_rule": false
+}

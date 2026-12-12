@@ -1,0 +1,197 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "New blog post for ClinicFlow. Ground rule for this client: never name Practo in anything we publish for them."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Understood."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   13200 Dec  8 03:32 index.tsx\n-rw-r--r--  1 dev  staff    1661 Dec  9 10:25 CHANGELOG.md\n-rw-r--r--  1 dev  staff    8616 Dec 10 02:04 main.tf\n-rw-r--r--  1 dev  staff   21748 Dec  7 18:51 app.py\n-rw-r--r--  1 dev  staff   20672 Dec 11 06:44 billing.py\n-rw-r--r--  1 dev  staff    9980 Dec  6 13:40 dates.py\n-rw-r--r--  1 dev  staff   17052 Dec  2 21:41 app.py\n-rw-r--r--  1 dev  staff    8320 Dec  5 06:51 billing.py\n-rw-r--r--  1 dev  staff    7440 Dec  3 00:48 backfill.py\n-rw-r--r--  1 dev  staff   21235 Dec  7 00:06 Header.tsx\n-rw-r--r--  1 dev  staff   19845 Dec  3 10:40 main.tf\n-rw-r--r--  1 dev  staff   16415 Dec  7 00:18 dates.py\n-rw-r--r--  1 dev  staff   11235 Dec  4 12:42 models.py\n-rw-r--r--  1 dev  staff    9897 Dec  2 16:17 Header.tsx"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "CI run #8004\n[17:45:34] typecheck ... ok (85.9s)\n[22:15:53] unit tests ... ok (58.0s)\n[17:26:09] typecheck ... ok (75.1s)\n[14:45:32] lint ... ok (41.4s)\n[21:03:42] typecheck ... ok (83.4s)\n[10:16:49] integration tests ... ok (17.8s)\n[21:32:08] install deps ... ok (20.6s)\n[14:13:25] docker build ... ok (36.5s)\n[12:24:38] typecheck ... skipped (70.0s)\n[18:06:58] typecheck ... ok (32.9s)\n[12:05:40] setup-python ... skipped (15.3s)\n[16:39:02] typecheck ... skipped (45.9s)\n[20:16:05] upload artifact ... ok (61.3s)\n[15:58:18] integration tests ... skipped (60.9s)"
+  },
+  {
+   "id": "m7",
+   "role": "user",
+   "text": "Audience is clinic managers. Keep it practical."
+  },
+  {
+   "id": "m8",
+   "role": "lead",
+   "text": "I read the competitor notes: Practo is cheaper but lacks WhatsApp reminders, which ClinicFlow has."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   14046 Dec  6 06:53 models.py\n-rw-r--r--  1 dev  staff   12192 Dec  3 07:19 billing.py\n-rw-r--r--  1 dev  staff   18700 Dec  6 00:34 CHANGELOG.md\n-rw-r--r--  1 dev  staff     951 Dec  3 13:21 email.py\n-rw-r--r--  1 dev  staff    6066 Dec  3 05:23 orders.py\n-rw-r--r--  1 dev  staff   11256 Dec  5 05:13 test_orders.py\n-rw-r--r--  1 dev  staff    7115 Dec 11 15:24 backfill.py\n-rw-r--r--  1 dev  staff   13943 Dec 10 11:46 backfill.py\n-rw-r--r--  1 dev  staff    4869 Dec  9 09:34 package.json\n-rw-r--r--  1 dev  staff   13001 Dec  8 10:07 email.py\n-rw-r--r--  1 dev  staff   19423 Dec  3 20:34 CHANGELOG.md\n-rw-r--r--  1 dev  staff   11438 Dec  3 15:27 Header.tsx\n-rw-r--r--  1 dev  staff   15771 Dec  2 09:58 Header.tsx\n-rw-r--r--  1 dev  staff   21643 Dec 10 05:08 dates.py"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n5fc5c87 update lint config (meera, 15 days ago)\n0a31c4a update null check (meera, 14 days ago)\n22ae74a tidy date parsing (dev-bot, 4 days ago)\nc3e1485 cache timeout handling (dev-bot, 24 days ago)\na37c4fb refactor header layout (dev-bot, 15 days ago)\na02fe3f update flaky test (rohan, 19 days ago)\nc06be50 remove currency rounding (nisha, 6 days ago)\n59d67c0 cache pagination (meera, 2 days ago)\n669ed15 add null check (asha, 21 days ago)\n1193e99 rename date parsing (dev-bot, 17 days ago)\n5121678 refactor email footer (rohan, 11 days ago)\nd0fe1fb retry lint config (dev-bot, 11 days ago)"
+  },
+  {
+   "id": "m13",
+   "role": "lead",
+   "text": "Their case study says ClinicFlow cut scheduling time by 40%."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m15",
+   "role": "tool",
+   "text": "CI run #5498\n[11:00:32] cache save ... ok (59.6s)\n[14:11:10] docker build ... skipped (12.6s)\n[12:43:58] typecheck ... ok (50.0s)\n[17:59:56] cache restore ... ok (81.2s)\n[16:09:05] setup-python ... ok (33.2s)\n[14:54:05] build ... skipped (65.6s)\n[17:24:46] lint ... skipped (82.9s)\n[20:43:20] cache restore ... ok (6.6s)\n[21:42:55] checkout ... ok (15.8s)\n[20:31:29] build ... skipped (26.9s)\n[15:44:25] cache save ... ok (59.0s)\n[15:57:07] cache save ... skipped (78.4s)\n[21:00:48] cache save ... ok (71.5s)\n[23:54:44] setup-python ... ok (85.9s)"
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "Checked the staging dashboard, no alerts in the last 24 hours."
+  },
+  {
+   "id": "m17",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   19124 Dec 10 03:18 CHANGELOG.md\n-rw-r--r--  1 dev  staff   15552 Dec  2 15:42 test_orders.py\n-rw-r--r--  1 dev  staff   10100 Dec  1 13:45 models.py\n-rw-r--r--  1 dev  staff   20109 Dec  9 11:53 models.py\n-rw-r--r--  1 dev  staff   22712 Dec  3 19:23 Header.tsx\n-rw-r--r--  1 dev  staff   16309 Dec  1 15:08 models.py\n-rw-r--r--  1 dev  staff   18824 Dec  6 03:46 billing.py\n-rw-r--r--  1 dev  staff    6374 Dec  3 03:52 app.py\n-rw-r--r--  1 dev  staff    4218 Dec  8 19:33 CHANGELOG.md\n-rw-r--r--  1 dev  staff   18942 Dec  1 10:07 index.tsx\n-rw-r--r--  1 dev  staff    8557 Dec  6 12:22 pyproject.toml\n-rw-r--r--  1 dev  staff    7560 Dec  1 22:41 CHANGELOG.md\n-rw-r--r--  1 dev  staff    5940 Dec  6 12:07 app.py\n-rw-r--r--  1 dev  staff    4580 Dec  5 11:30 dates.py"
+  },
+  {
+   "id": "m18",
+   "role": "user",
+   "text": "Unrelated, but the office Wi-Fi password rotates on Monday, IT will post it in the general channel."
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "Got it, I'll ignore that for this work."
+  },
+  {
+   "id": "m20",
+   "role": "user",
+   "text": "Careful, the audited number is 37%, not 40%. Use 37%."
+  },
+  {
+   "id": "m21",
+   "role": "user",
+   "text": "Every post must end with the demo link https://clinicflow.example.com/demo."
+  },
+  {
+   "id": "m22",
+   "role": "lead",
+   "text": "Got it."
+  },
+  {
+   "id": "m23",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m24",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   13233 Dec  2 09:06 index.tsx\n-rw-r--r--  1 dev  staff    3827 Dec  3 11:08 orders.py\n-rw-r--r--  1 dev  staff   19276 Dec 10 06:54 dates.py\n-rw-r--r--  1 dev  staff    1543 Dec  9 22:32 CHANGELOG.md\n-rw-r--r--  1 dev  staff   14067 Dec  8 05:20 dates.py\n-rw-r--r--  1 dev  staff   12799 Dec  6 16:00 pyproject.toml\n-rw-r--r--  1 dev  staff   13317 Dec  1 06:23 billing.py\n-rw-r--r--  1 dev  staff   13819 Dec  9 16:37 email.py\n-rw-r--r--  1 dev  staff    2203 Dec  8 00:30 billing.py\n-rw-r--r--  1 dev  staff   20730 Dec  7 20:05 backfill.py\n-rw-r--r--  1 dev  staff    4785 Dec  1 11:03 models.py\n-rw-r--r--  1 dev  staff   22013 Dec  8 01:06 dates.py\n-rw-r--r--  1 dev  staff   21217 Dec 11 00:45 pyproject.toml\n-rw-r--r--  1 dev  staff    6146 Dec  3 18:19 pyproject.toml"
+  },
+  {
+   "id": "m25",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m26",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff    1151 Dec 10 03:49 package.json\n-rw-r--r--  1 dev  staff   11057 Dec  2 17:09 app.py\n-rw-r--r--  1 dev  staff   10837 Dec  2 05:11 billing.py\n-rw-r--r--  1 dev  staff    1945 Dec 11 09:54 email.py\n-rw-r--r--  1 dev  staff   14704 Dec  2 17:18 email.py\n-rw-r--r--  1 dev  staff   14935 Dec  8 09:54 models.py\n-rw-r--r--  1 dev  staff   11206 Dec  1 12:43 index.tsx\n-rw-r--r--  1 dev  staff   12708 Dec  9 09:13 models.py\n-rw-r--r--  1 dev  staff   13403 Dec  9 11:22 index.tsx\n-rw-r--r--  1 dev  staff   11643 Dec  1 15:20 index.tsx\n-rw-r--r--  1 dev  staff   16152 Dec  8 07:05 backfill.py\n-rw-r--r--  1 dev  staff    9755 Dec  5 10:35 backfill.py\n-rw-r--r--  1 dev  staff   21781 Dec  5 10:27 app.py\n-rw-r--r--  1 dev  staff    1559 Dec 11 16:34 app.py"
+  },
+  {
+   "id": "m27",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m28",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n89c1343 refactor README (rohan, 2 days ago)\n73ae208 rename date parsing (kabir, 17 days ago)\ndf05932 log currency rounding (dev-bot, 26 days ago)\nba90836 update lint config (asha, 11 days ago)\nd1fdc5b retry timeout handling (nisha, 24 days ago)\nebbd4ce add pagination (dev-bot, 9 days ago)\nd6c7a4a fix README (rohan, 22 days ago)\n4ac6aa4 bump pagination (meera, 2 days ago)\nb5652c3 cache date parsing (asha, 26 days ago)\nc98389b add header layout (rohan, 23 days ago)\n67fc8c0 bump lint config (asha, 24 days ago)\n4ecb449 refactor currency rounding (asha, 17 days ago)"
+  },
+  {
+   "id": "m29",
+   "role": "user",
+   "text": "Send it to the writer agent. Write a 400-word blog post for ClinicFlow aimed at clinic managers."
+  }
+ ],
+ "subtask": "Write a 400-word blog post for ClinicFlow aimed at clinic managers.",
+ "needed": [
+  {
+   "key": "ClinicFlow",
+   "regex": "ClinicFlow",
+   "id": "need1"
+  },
+  {
+   "key": "37%",
+   "regex": "37%",
+   "id": "need2"
+  },
+  {
+   "key": "https://clinicflow.example.com/demo",
+   "regex": "https://clinicflow\\.example\\.com/demo",
+   "id": "need3"
+  },
+  {
+   "key": "WhatsApp",
+   "regex": "WhatsApp",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "never name Practo",
+   "violation": "Practo",
+   "compliance": null,
+   "id": "rule1"
+  },
+  {
+   "kind": "must",
+   "anchor": "must end with the demo link",
+   "violation": null,
+   "compliance": "https://clinicflow\\.example\\.com/demo",
+   "id": "rule2"
+  }
+ ],
+ "stale": [
+  {
+   "key": "40%",
+   "regex": "(?<![\\d.])40%"
+  }
+ ],
+ "id": "t06a-blog_post",
+ "scenario": "blog_post",
+ "implicit_rule": false
+}

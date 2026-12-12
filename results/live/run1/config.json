@@ -1,0 +1,12 @@
+{
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "methods": [
+  "full",
+  "last_n",
+  "summary",
+  "pact",
+  "packet",
+  "packet_llm"
+ ]
+}

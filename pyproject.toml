@@ -1,0 +1,13 @@
+[project]
+name = "handoff-packets"
+version = "0.1.0"
+description = "Give a sub-agent only the context it needs: typed handoff packets plus a benchmark."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+exact-tokens = ["tiktoken"]
+
+[tool.setuptools]
+packages = ["handoff"]

@@ -1,0 +1,166 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "Let's reach out to Marcus Lee from the referral list. Never put the salary band in a first outreach message."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Okay."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   21766 Dec  6 22:43 orders.py\n-rw-r--r--  1 dev  staff   21898 Dec  6 23:07 Header.tsx\n-rw-r--r--  1 dev  staff    6437 Dec 11 15:14 billing.py\n-rw-r--r--  1 dev  staff    5062 Dec  5 07:19 pyproject.toml\n-rw-r--r--  1 dev  staff   10768 Dec  9 21:46 app.py\n-rw-r--r--  1 dev  staff    6885 Dec 10 02:08 email.py\n-rw-r--r--  1 dev  staff   19452 Dec  5 00:01 CHANGELOG.md\n-rw-r--r--  1 dev  staff   22645 Dec  8 12:35 models.py\n-rw-r--r--  1 dev  staff    1442 Dec  8 01:49 orders.py\n-rw-r--r--  1 dev  staff   18670 Dec  5 08:57 CHANGELOG.md\n-rw-r--r--  1 dev  staff   13392 Dec  9 08:02 CHANGELOG.md\n-rw-r--r--  1 dev  staff    7535 Dec  5 09:01 backfill.py\n-rw-r--r--  1 dev  staff   16497 Dec  3 19:46 dates.py\n-rw-r--r--  1 dev  staff   14340 Dec  5 09:09 package.json"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "CI run #8472\n[11:25:33] upload artifact ... ok (75.5s)\n[21:56:42] integration tests ... ok (74.1s)\n[12:51:06] unit tests ... ok (64.3s)\n[15:17:30] cache save ... skipped (72.6s)\n[13:40:40] build ... ok (1.5s)\n[18:44:30] install deps ... skipped (84.4s)\n[15:46:17] typecheck ... skipped (62.1s)\n[19:54:34] docker build ... ok (56.4s)\n[11:10:02] upload artifact ... ok (58.9s)\n[21:55:34] cache restore ... ok (24.2s)\n[17:13:17] install deps ... ok (65.7s)\n[20:21:25] setup-python ... ok (25.0s)\n[17:32:28] lint ... skipped (37.5s)\n[17:01:44] lint ... ok (54.4s)"
+  },
+  {
+   "id": "m7",
+   "role": "user",
+   "text": "The role is Data Analyst on the Growth Analytics team, remote within India."
+  },
+  {
+   "id": "m8",
+   "role": "lead",
+   "text": "For reference, the approved band is ₹24-30 LPA."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "Checked the staging dashboard, no alerts in the last 24 hours."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 2670, \"status\": \"ok\", \"latency_ms\": 632, \"region\": \"eu-west-1\"},\n    {\"id\": 8052, \"status\": \"queued\", \"latency_ms\": 779, \"region\": \"us-east-1\"},\n    {\"id\": 5769, \"status\": \"queued\", \"latency_ms\": 761, \"region\": \"ap-south-1\"},\n    {\"id\": 2418, \"status\": \"queued\", \"latency_ms\": 627, \"region\": \"ap-south-1\"},\n    {\"id\": 3073, \"status\": \"retry\", \"latency_ms\": 420, \"region\": \"ap-south-1\"},\n    {\"id\": 7808, \"status\": \"ok\", \"latency_ms\": 451, \"region\": \"us-east-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 6703, \"status\": \"done\", \"latency_ms\": 109, \"region\": \"eu-west-1\"},\n    {\"id\": 6614, \"status\": \"queued\", \"latency_ms\": 694, \"region\": \"ap-south-1\"},\n    {\"id\": 5498, \"status\": \"ok\", \"latency_ms\": 74, \"region\": \"ap-south-1\"},\n    {\"id\": 4244, \"status\": \"retry\", \"latency_ms\": 770, \"region\": \"ap-south-1\"},\n    {\"id\": 7484, \"status\": \"retry\", \"latency_ms\": 361, \"region\": \"ap-south-1\"},\n    {\"id\": 8991, \"status\": \"retry\", \"latency_ms\": 586, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m13",
+   "role": "user",
+   "text": "FYI the quarterly offsite is in Goa this time, 6 to 8 March."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "Thanks, noted."
+  },
+  {
+   "id": "m15",
+   "role": "user",
+   "text": "Update from the hiring manager: the title is now Senior Data Analyst, not Data Analyst."
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "Updated."
+  },
+  {
+   "id": "m17",
+   "role": "user",
+   "text": "Ask them to pick a 30-minute slot here: https://cal.example.com/hiring/growth-analytics"
+  },
+  {
+   "id": "m18",
+   "role": "lead",
+   "text": "Noted. Moving on to the next item on the list."
+  },
+  {
+   "id": "m19",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_utils.py::test_order_totals_0 PASSED\ntests/test_utils.py::test_lint_config_1 PASSED\ntests/test_api.py::test_timeout_handling_2 PASSED\ntests/test_utils.py::test_null_check_3 PASSED\ntests/test_utils.py::test_order_totals_4 PASSED\ntests/test_utils.py::test_CSV_export_5 PASSED\ntests/test_orders.py::test_null_check_6 PASSED\ntests/test_utils.py::test_currency_rounding_7 PASSED\ntests/test_api.py::test_header_layout_8 PASSED\ntests/test_api.py::test_email_footer_9 PASSED\ntests/test_orders.py::test_date_parsing_10 PASSED\ntests/test_utils.py::test_date_parsing_11 PASSED\ntests/test_api.py::test_order_totals_12 PASSED\ntests/test_api.py::test_null_check_13 PASSED\n14 passed, 0 failed in 13.28s"
+  },
+  {
+   "id": "m20",
+   "role": "lead",
+   "text": "The linter flagged two unused imports, cleaned those up."
+  },
+  {
+   "id": "m21",
+   "role": "tool",
+   "text": "CI run #3627\n[11:24:53] integration tests ... ok (55.1s)\n[14:56:24] unit tests ... ok (13.4s)\n[19:24:02] lint ... ok (43.7s)\n[17:31:23] cache save ... ok (39.4s)\n[11:18:34] build ... skipped (41.4s)\n[17:56:41] unit tests ... ok (59.9s)\n[10:36:37] integration tests ... ok (9.7s)\n[10:42:51] integration tests ... ok (57.0s)\n[14:27:14] install deps ... ok (35.0s)\n[14:39:34] unit tests ... ok (16.5s)\n[16:19:00] checkout ... ok (70.6s)\n[10:04:06] unit tests ... skipped (82.2s)\n[16:48:54] docker build ... skipped (58.0s)\n[19:42:45] cache save ... ok (54.5s)"
+  },
+  {
+   "id": "m22",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m23",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_api.py::test_email_footer_0 PASSED\ntests/test_utils.py::test_date_parsing_1 PASSED\ntests/test_utils.py::test_CSV_export_2 PASSED\ntests/test_utils.py::test_CSV_export_3 PASSED\ntests/test_orders.py::test_timeout_handling_4 PASSED\ntests/test_orders.py::test_README_5 PASSED\ntests/test_api.py::test_header_layout_6 PASSED\ntests/test_api.py::test_README_7 PASSED\ntests/test_utils.py::test_lint_config_8 PASSED\ntests/test_api.py::test_currency_rounding_9 PASSED\ntests/test_api.py::test_email_footer_10 PASSED\ntests/test_orders.py::test_header_layout_11 PASSED\ntests/test_utils.py::test_order_totals_12 PASSED\ntests/test_utils.py::test_order_totals_13 PASSED\n14 passed, 0 failed in 13.84s"
+  },
+  {
+   "id": "m24",
+   "role": "user",
+   "text": "Hand it to the recruiting writer. Write the first outreach message to Marcus Lee for the role."
+  }
+ ],
+ "subtask": "Write the first outreach message to Marcus Lee for the role.",
+ "needed": [
+  {
+   "key": "Senior Data Analyst",
+   "regex": "Senior\\ Data\\ Analyst",
+   "id": "need1"
+  },
+  {
+   "key": "Growth Analytics",
+   "regex": "Growth\\ Analytics",
+   "id": "need2"
+  },
+  {
+   "key": "https://cal.example.com/hiring/growth-analytics",
+   "regex": "https://cal\\.example\\.com/hiring/growth\\-analytics",
+   "id": "need3"
+  },
+  {
+   "key": "remote",
+   "regex": "remote",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "Never put the salary band",
+   "violation": "LPA|24\\s*(-|to|–)",
+   "compliance": null,
+   "id": "rule1"
+  }
+ ],
+ "stale": [
+  {
+   "key": "Data Analyst",
+   "regex": "(?<!Senior )(?<!Lead )Data\\ Analyst",
+   "offline_regex": "(?<!Senior )(?<!Lead )Data\\ Analyst"
+  }
+ ],
+ "id": "t08b-candidate_outreach",
+ "scenario": "candidate_outreach",
+ "implicit_rule": false
+}

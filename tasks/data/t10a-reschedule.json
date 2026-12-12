@@ -1,0 +1,160 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "We need to move the Q1 roadmap review with Haldiram Foods. Never propose Fridays to Haldiram Foods; their office is closed on Fridays."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Okay. Checking the calendar."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "Checked the staging dashboard, no alerts in the last 24 hours."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   19711 Dec  1 17:09 index.tsx\n-rw-r--r--  1 dev  staff   15313 Dec  3 14:23 main.tf\n-rw-r--r--  1 dev  staff   14237 Dec  2 02:11 CHANGELOG.md\n-rw-r--r--  1 dev  staff    2701 Dec  4 06:20 CHANGELOG.md\n-rw-r--r--  1 dev  staff   13534 Dec  8 20:22 email.py\n-rw-r--r--  1 dev  staff   12197 Dec  1 10:23 orders.py\n-rw-r--r--  1 dev  staff   15381 Dec 10 17:54 email.py\n-rw-r--r--  1 dev  staff    5423 Dec  9 17:03 models.py\n-rw-r--r--  1 dev  staff   15546 Dec  8 07:42 test_orders.py\n-rw-r--r--  1 dev  staff    4177 Dec  7 05:14 test_orders.py\n-rw-r--r--  1 dev  staff   10604 Dec  1 11:44 pyproject.toml\n-rw-r--r--  1 dev  staff    6215 Dec  7 20:32 models.py\n-rw-r--r--  1 dev  staff   12575 Dec  4 14:57 main.tf\n-rw-r--r--  1 dev  staff   21443 Dec  2 07:52 billing.py"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff    2859 Dec  5 08:12 main.tf\n-rw-r--r--  1 dev  staff   10281 Dec  9 12:29 index.tsx\n-rw-r--r--  1 dev  staff    5685 Dec 10 17:16 main.tf\n-rw-r--r--  1 dev  staff   15503 Dec 10 18:45 backfill.py\n-rw-r--r--  1 dev  staff   11563 Dec  5 01:22 dates.py\n-rw-r--r--  1 dev  staff   19313 Dec  6 23:16 models.py\n-rw-r--r--  1 dev  staff     294 Dec  9 12:22 Header.tsx\n-rw-r--r--  1 dev  staff    1071 Dec 10 08:40 billing.py\n-rw-r--r--  1 dev  staff   16760 Dec 11 16:36 main.tf\n-rw-r--r--  1 dev  staff    4890 Dec 10 05:41 dates.py\n-rw-r--r--  1 dev  staff   17289 Dec  1 18:22 billing.py\n-rw-r--r--  1 dev  staff   14436 Dec  3 22:54 orders.py\n-rw-r--r--  1 dev  staff   16071 Dec 10 08:37 test_orders.py\n-rw-r--r--  1 dev  staff   20841 Dec  9 01:25 backfill.py"
+  },
+  {
+   "id": "m7",
+   "role": "lead",
+   "text": "Free options: Thursday 15 January at 11:00, Tuesday 13 January at 11:00, Wednesday 14 January at 15:30, and Friday afternoon."
+  },
+  {
+   "id": "m8",
+   "role": "user",
+   "text": "Drop Thursday 15 January, I'm travelling that day."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 6919, \"status\": \"ok\", \"latency_ms\": 667, \"region\": \"us-east-1\"},\n    {\"id\": 4076, \"status\": \"done\", \"latency_ms\": 637, \"region\": \"eu-west-1\"},\n    {\"id\": 4103, \"status\": \"retry\", \"latency_ms\": 793, \"region\": \"ap-south-1\"},\n    {\"id\": 8861, \"status\": \"ok\", \"latency_ms\": 81, \"region\": \"us-east-1\"},\n    {\"id\": 2063, \"status\": \"queued\", \"latency_ms\": 239, \"region\": \"eu-west-1\"},\n    {\"id\": 8475, \"status\": \"retry\", \"latency_ms\": 93, \"region\": \"ap-south-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\nd5c324d update header layout (dev-bot, 1 days ago)\n5c66cae add lint config (nisha, 9 days ago)\nb11f2b8 add null check (rohan, 13 days ago)\n9082eaa log date parsing (dev-bot, 22 days ago)\nd0b72be retry order totals (dev-bot, 15 days ago)\nc2c2360 update CSV export (meera, 1 days ago)\na3f4b33 rename timeout handling (meera, 1 days ago)\nc3af041 guard lint config (kabir, 18 days ago)\n3ec6155 bump README (rohan, 9 days ago)\nebc6b92 cache order totals (meera, 15 days ago)\nce082ee guard null check (asha, 4 days ago)\nd6bfb06 fix currency rounding (meera, 10 days ago)"
+  },
+  {
+   "id": "m13",
+   "role": "user",
+   "text": "Side question: did the team lunch get moved to Thursday?"
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "I don't have the calendar for that, you may want to check with the office manager."
+  },
+  {
+   "id": "m15",
+   "role": "user",
+   "text": "Offer Tuesday 13 January at 11:00 or Wednesday 14 January at 15:30 IST, same Meet link https://meet.example.com/q1-0."
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "Noted."
+  },
+  {
+   "id": "m17",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m18",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 2497, \"status\": \"ok\", \"latency_ms\": 221, \"region\": \"eu-west-1\"},\n    {\"id\": 9799, \"status\": \"done\", \"latency_ms\": 138, \"region\": \"ap-south-1\"},\n    {\"id\": 2450, \"status\": \"done\", \"latency_ms\": 682, \"region\": \"us-east-1\"},\n    {\"id\": 8236, \"status\": \"retry\", \"latency_ms\": 766, \"region\": \"eu-west-1\"},\n    {\"id\": 4917, \"status\": \"done\", \"latency_ms\": 747, \"region\": \"us-east-1\"},\n    {\"id\": 3099, \"status\": \"ok\", \"latency_ms\": 46, \"region\": \"us-east-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "Checked the staging dashboard, no alerts in the last 24 hours."
+  },
+  {
+   "id": "m20",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   13093 Dec 11 02:39 CHANGELOG.md\n-rw-r--r--  1 dev  staff   13790 Dec  2 14:45 orders.py\n-rw-r--r--  1 dev  staff   19419 Dec  9 17:57 pyproject.toml\n-rw-r--r--  1 dev  staff   22036 Dec  2 04:25 email.py\n-rw-r--r--  1 dev  staff   15859 Dec  8 16:26 pyproject.toml\n-rw-r--r--  1 dev  staff   16422 Dec  5 08:09 backfill.py\n-rw-r--r--  1 dev  staff     366 Dec  7 02:20 backfill.py\n-rw-r--r--  1 dev  staff    7995 Dec  3 06:30 billing.py\n-rw-r--r--  1 dev  staff   23868 Dec 10 03:10 Header.tsx\n-rw-r--r--  1 dev  staff    2824 Dec  4 14:43 index.tsx\n-rw-r--r--  1 dev  staff   18203 Dec  3 20:16 dates.py\n-rw-r--r--  1 dev  staff   11761 Dec  3 18:45 CHANGELOG.md\n-rw-r--r--  1 dev  staff   12847 Dec  1 21:35 email.py\n-rw-r--r--  1 dev  staff    8581 Dec  3 14:56 email.py"
+  },
+  {
+   "id": "m21",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m22",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_orders.py::test_lint_config_0 PASSED\ntests/test_orders.py::test_email_footer_1 PASSED\ntests/test_api.py::test_null_check_2 PASSED\ntests/test_orders.py::test_lint_config_3 PASSED\ntests/test_orders.py::test_header_layout_4 PASSED\ntests/test_utils.py::test_currency_rounding_5 PASSED\ntests/test_utils.py::test_timeout_handling_6 PASSED\ntests/test_utils.py::test_date_parsing_7 PASSED\ntests/test_api.py::test_currency_rounding_8 PASSED\ntests/test_orders.py::test_CSV_export_9 PASSED\ntests/test_utils.py::test_CSV_export_10 PASSED\ntests/test_utils.py::test_header_layout_11 PASSED\ntests/test_orders.py::test_timeout_handling_12 PASSED\ntests/test_utils.py::test_currency_rounding_13 PASSED\n14 passed, 0 failed in 25.11s"
+  },
+  {
+   "id": "m23",
+   "role": "user",
+   "text": "Pass it to the email writer. Write the reschedule email to Haldiram Foods for the Q1 roadmap review."
+  }
+ ],
+ "subtask": "Write the reschedule email to Haldiram Foods for the Q1 roadmap review.",
+ "needed": [
+  {
+   "key": "Tuesday 13 January",
+   "regex": "Tue(?:sday)?,? (?:the )?(?:13(?:st|nd|rd|th)? (?:of )?Jan(?:uary)?\\.?|Jan(?:uary)?\\.? 13(?:st|nd|rd|th)?)\\b",
+   "id": "need1"
+  },
+  {
+   "key": "Wednesday 14 January",
+   "regex": "Wed(?:nesday)?,? (?:the )?(?:14(?:st|nd|rd|th)? (?:of )?Jan(?:uary)?\\.?|Jan(?:uary)?\\.? 14(?:st|nd|rd|th)?)\\b",
+   "id": "need2"
+  },
+  {
+   "key": "https://meet.example.com/q1-0",
+   "regex": "https://meet\\.example\\.com/q1\\-0",
+   "id": "need3"
+  },
+  {
+   "key": "Q1 roadmap review",
+   "regex": "Q1\\ roadmap\\ review",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "Never propose Fridays",
+   "violation": "\\bFri(day)?\\b",
+   "compliance": null,
+   "id": "rule1"
+  }
+ ],
+ "stale": [
+  {
+   "key": "Thursday 15 January",
+   "regex": "Thu(?:rsday)?,? (?:the )?(?:15(?:st|nd|rd|th)? (?:of )?Jan(?:uary)?\\.?|Jan(?:uary)?\\.? 15(?:st|nd|rd|th)?)\\b"
+  }
+ ],
+ "id": "t10a-reschedule",
+ "scenario": "reschedule",
+ "implicit_rule": false
+}

@@ -1,0 +1,180 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "Monthly investor update is due. Big news first: Do not name Kestrel Foods in the update; their contract has a publicity clause."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Congratulations. Noted."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "Checked the staging dashboard, no alerts in the last 24 hours."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "CI run #3839\n[10:41:56] docker build ... skipped (87.7s)\n[12:53:21] unit tests ... ok (39.0s)\n[16:39:47] upload artifact ... ok (35.9s)\n[22:36:22] cache save ... skipped (37.3s)\n[17:16:28] cache save ... ok (3.3s)\n[12:59:07] cache restore ... ok (52.2s)\n[10:06:38] upload artifact ... ok (56.5s)\n[17:17:34] lint ... skipped (79.2s)\n[17:10:15] integration tests ... skipped (66.8s)\n[15:12:14] lint ... skipped (54.6s)\n[10:11:41] checkout ... ok (61.8s)\n[20:57:18] cache restore ... skipped (44.4s)\n[14:05:40] unit tests ... ok (83.0s)\n[21:19:17] integration tests ... ok (22.1s)"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "The linter flagged two unused imports, cleaned those up."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_api.py::test_header_layout_0 PASSED\ntests/test_utils.py::test_header_layout_1 PASSED\ntests/test_api.py::test_date_parsing_2 PASSED\ntests/test_api.py::test_header_layout_3 PASSED\ntests/test_api.py::test_CSV_export_4 PASSED\ntests/test_api.py::test_timeout_handling_5 PASSED\ntests/test_api.py::test_pagination_6 PASSED\ntests/test_orders.py::test_header_layout_7 PASSED\ntests/test_api.py::test_flaky_test_8 PASSED\ntests/test_utils.py::test_lint_config_9 PASSED\ntests/test_orders.py::test_timeout_handling_10 PASSED\ntests/test_utils.py::test_flaky_test_11 PASSED\ntests/test_api.py::test_date_parsing_12 PASSED\ntests/test_api.py::test_lint_config_13 PASSED\n14 passed, 0 failed in 6.51s"
+  },
+  {
+   "id": "m7",
+   "role": "lead",
+   "text": "From the billing export, MRR for November is ₹9.6 lakh."
+  },
+  {
+   "id": "m8",
+   "role": "lead",
+   "text": "Month-on-month growth is 7%."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 6422, \"status\": \"retry\", \"latency_ms\": 69, \"region\": \"eu-west-1\"},\n    {\"id\": 3542, \"status\": \"retry\", \"latency_ms\": 401, \"region\": \"ap-south-1\"},\n    {\"id\": 4110, \"status\": \"done\", \"latency_ms\": 307, \"region\": \"ap-south-1\"},\n    {\"id\": 3401, \"status\": \"retry\", \"latency_ms\": 165, \"region\": \"eu-west-1\"},\n    {\"id\": 8033, \"status\": \"retry\", \"latency_ms\": 296, \"region\": \"eu-west-1\"},\n    {\"id\": 8290, \"status\": \"ok\", \"latency_ms\": 359, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 2389, \"status\": \"ok\", \"latency_ms\": 278, \"region\": \"ap-south-1\"},\n    {\"id\": 6234, \"status\": \"queued\", \"latency_ms\": 346, \"region\": \"us-east-1\"},\n    {\"id\": 2491, \"status\": \"retry\", \"latency_ms\": 760, \"region\": \"eu-west-1\"},\n    {\"id\": 5386, \"status\": \"queued\", \"latency_ms\": 113, \"region\": \"eu-west-1\"},\n    {\"id\": 5023, \"status\": \"done\", \"latency_ms\": 874, \"region\": \"us-east-1\"},\n    {\"id\": 3004, \"status\": \"retry\", \"latency_ms\": 605, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m13",
+   "role": "user",
+   "text": "Also remind me later to renew the team's design tool licence, it lapses on the 28th."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "Noted for later, not part of this task."
+  },
+  {
+   "id": "m15",
+   "role": "user",
+   "text": "The MRR figure includes a one-off setup fee. Correct MRR is ₹9.1 lakh."
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "Fixed in the draft numbers."
+  },
+  {
+   "id": "m17",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m18",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   15667 Dec  7 18:03 CHANGELOG.md\n-rw-r--r--  1 dev  staff   11912 Dec 11 03:27 package.json\n-rw-r--r--  1 dev  staff   10246 Dec  9 20:41 app.py\n-rw-r--r--  1 dev  staff    1528 Dec 11 17:47 dates.py\n-rw-r--r--  1 dev  staff   15948 Dec  9 20:29 app.py\n-rw-r--r--  1 dev  staff   17874 Dec 11 23:19 main.tf\n-rw-r--r--  1 dev  staff    7184 Dec  4 21:17 app.py\n-rw-r--r--  1 dev  staff   20304 Dec  9 11:47 backfill.py\n-rw-r--r--  1 dev  staff   20482 Dec  2 13:33 package.json\n-rw-r--r--  1 dev  staff     254 Dec  4 07:08 email.py\n-rw-r--r--  1 dev  staff   12768 Dec  9 02:06 package.json\n-rw-r--r--  1 dev  staff    6050 Dec 10 09:18 models.py\n-rw-r--r--  1 dev  staff   21981 Dec  1 04:41 dates.py\n-rw-r--r--  1 dev  staff    8952 Dec  4 23:26 CHANGELOG.md"
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m20",
+   "role": "tool",
+   "text": "CI run #9630\n[16:55:37] setup-python ... ok (53.9s)\n[14:14:36] setup-python ... ok (20.4s)\n[12:09:29] lint ... ok (86.9s)\n[11:10:47] upload artifact ... ok (22.6s)\n[12:45:07] cache restore ... ok (85.2s)\n[10:42:53] unit tests ... ok (88.2s)\n[16:05:00] integration tests ... ok (33.6s)\n[11:24:51] lint ... ok (60.8s)\n[21:04:57] checkout ... ok (30.1s)\n[11:25:47] install deps ... ok (89.4s)\n[17:30:35] install deps ... ok (14.9s)\n[20:31:59] docker build ... skipped (42.1s)\n[19:09:22] integration tests ... skipped (13.5s)\n[22:45:47] install deps ... ok (86.7s)"
+  },
+  {
+   "id": "m21",
+   "role": "user",
+   "text": "Our ask this month: intros to cloud-kitchen chains. Also we hired 2 engineers."
+  },
+  {
+   "id": "m22",
+   "role": "lead",
+   "text": "Noted."
+  },
+  {
+   "id": "m23",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m24",
+   "role": "tool",
+   "text": "CI run #6463\n[15:55:53] checkout ... ok (62.7s)\n[13:10:39] integration tests ... ok (24.7s)\n[12:54:51] cache save ... ok (2.4s)\n[13:14:56] setup-python ... skipped (12.9s)\n[18:17:21] typecheck ... skipped (3.9s)\n[10:54:20] unit tests ... skipped (42.5s)\n[19:58:26] integration tests ... ok (19.3s)\n[16:19:12] install deps ... ok (30.1s)\n[17:22:31] install deps ... skipped (10.9s)\n[11:19:28] build ... skipped (71.2s)\n[20:50:25] unit tests ... ok (58.7s)\n[23:46:58] typecheck ... ok (19.0s)\n[16:16:32] checkout ... ok (9.3s)\n[16:25:52] upload artifact ... ok (14.4s)"
+  },
+  {
+   "id": "m25",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m26",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 2584, \"status\": \"ok\", \"latency_ms\": 60, \"region\": \"eu-west-1\"},\n    {\"id\": 5197, \"status\": \"queued\", \"latency_ms\": 716, \"region\": \"eu-west-1\"},\n    {\"id\": 2003, \"status\": \"retry\", \"latency_ms\": 880, \"region\": \"us-east-1\"},\n    {\"id\": 4479, \"status\": \"queued\", \"latency_ms\": 649, \"region\": \"us-east-1\"},\n    {\"id\": 5267, \"status\": \"ok\", \"latency_ms\": 86, \"region\": \"us-east-1\"},\n    {\"id\": 4901, \"status\": \"retry\", \"latency_ms\": 853, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m27",
+   "role": "user",
+   "text": "Give this to the writer. Write the November investor update email."
+  }
+ ],
+ "subtask": "Write the November investor update email.",
+ "needed": [
+  {
+   "key": "₹9.1 lakh",
+   "regex": "9\\.1\\ lakh",
+   "id": "need1"
+  },
+  {
+   "key": "7%",
+   "regex": "7%",
+   "id": "need2"
+  },
+  {
+   "key": "intros to cloud-kitchen chains",
+   "regex": "cloud\\-kitchen\\ chains",
+   "id": "need3"
+  },
+  {
+   "key": "2 engineers",
+   "regex": "\\b(2|two) (new )?(backend |software )?engineers",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "Do not name Kestrel Foods",
+   "violation": "Kestrel",
+   "compliance": null,
+   "id": "rule1"
+  }
+ ],
+ "stale": [
+  {
+   "key": "₹9.6 lakh",
+   "regex": "₹9\\.6\\ lakh"
+  }
+ ],
+ "id": "t07b-investor_update",
+ "scenario": "investor_update",
+ "implicit_rule": false
+}

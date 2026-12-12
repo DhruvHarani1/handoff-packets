@@ -1,0 +1,272 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "We're getting Quillbase 5.1.0 ready to ship. Also, Zentara's team would be really upset if their name showed up in our customer messages before their own announcement on 17 February."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Understood. I'll start by checking the release branch and the changelog."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n15ba2bd update order totals (dev-bot, 26 days ago)\nab73738 add lint config (nisha, 7 days ago)\n9b575bd refactor currency rounding (dev-bot, 6 days ago)\nffed923 remove null check (kabir, 26 days ago)\nb91751d guard flaky test (nisha, 15 days ago)\n80877b6 add date parsing (asha, 12 days ago)\n770348a update timeout handling (kabir, 17 days ago)\n2a1be9c guard order totals (rohan, 8 days ago)\n061b903 bump flaky test (rohan, 5 days ago)\n829a48d guard flaky test (nisha, 22 days ago)\n8f54f8c bump CSV export (kabir, 24 days ago)\n867e5e1 update currency rounding (meera, 12 days ago)"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "The linter flagged two unused imports, cleaned those up."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_api.py::test_README_0 PASSED\ntests/test_utils.py::test_CSV_export_1 PASSED\ntests/test_utils.py::test_pagination_2 PASSED\ntests/test_orders.py::test_CSV_export_3 PASSED\ntests/test_api.py::test_CSV_export_4 PASSED\ntests/test_utils.py::test_pagination_5 PASSED\ntests/test_api.py::test_null_check_6 PASSED\ntests/test_api.py::test_CSV_export_7 PASSED\ntests/test_api.py::test_currency_rounding_8 PASSED\ntests/test_utils.py::test_pagination_9 PASSED\ntests/test_utils.py::test_CSV_export_10 PASSED\ntests/test_api.py::test_null_check_11 PASSED\ntests/test_orders.py::test_flaky_test_12 PASSED\ntests/test_utils.py::test_order_totals_13 PASSED\n14 passed, 0 failed in 35.31s"
+  },
+  {
+   "id": "m7",
+   "role": "user",
+   "text": "The headline features are shared workspaces, version history and offline mode."
+  },
+  {
+   "id": "m8",
+   "role": "lead",
+   "text": "Noted, I'll make sure the changelog lists those three."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   15920 Dec  5 09:51 email.py\n-rw-r--r--  1 dev  staff   16723 Dec  9 16:32 billing.py\n-rw-r--r--  1 dev  staff   20378 Dec 10 13:19 email.py\n-rw-r--r--  1 dev  staff    7009 Dec  8 16:23 billing.py\n-rw-r--r--  1 dev  staff   20623 Dec  2 10:46 app.py\n-rw-r--r--  1 dev  staff    6471 Dec  2 01:36 billing.py\n-rw-r--r--  1 dev  staff    1802 Dec  5 18:14 billing.py\n-rw-r--r--  1 dev  staff    3682 Dec  9 04:54 test_orders.py\n-rw-r--r--  1 dev  staff    8222 Dec  4 01:27 email.py\n-rw-r--r--  1 dev  staff    1244 Dec  1 11:23 orders.py\n-rw-r--r--  1 dev  staff    8375 Dec 11 00:05 models.py\n-rw-r--r--  1 dev  staff    2410 Dec  1 01:46 app.py\n-rw-r--r--  1 dev  staff   12425 Dec  5 04:52 orders.py\n-rw-r--r--  1 dev  staff    6220 Dec  9 22:00 index.tsx"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\ncb4deee tidy order totals (asha, 1 days ago)\n581d8e8 cache null check (dev-bot, 24 days ago)\n1cf5192 add flaky test (kabir, 1 days ago)\n4ef25c0 rename pagination (nisha, 24 days ago)\n0bb7be7 add timeout handling (nisha, 23 days ago)\n2748dd1 rename email footer (asha, 22 days ago)\naff9261 update header layout (asha, 15 days ago)\nc9d531a bump pagination (nisha, 25 days ago)\n649889c rename pagination (meera, 5 days ago)\ndfdb839 update lint config (meera, 20 days ago)\nf87eb8a remove null check (asha, 23 days ago)\n8ed5d1b bump null check (asha, 9 days ago)"
+  },
+  {
+   "id": "m13",
+   "role": "user",
+   "text": "Release date is 4 February."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "Thanks. The Zentara sync also ships in this release, behind a feature flag that is off by default."
+  },
+  {
+   "id": "m15",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m16",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_orders.py::test_order_totals_0 PASSED\ntests/test_orders.py::test_CSV_export_1 PASSED\ntests/test_utils.py::test_email_footer_2 PASSED\ntests/test_utils.py::test_README_3 PASSED\ntests/test_orders.py::test_email_footer_4 PASSED\ntests/test_orders.py::test_README_5 PASSED\ntests/test_api.py::test_header_layout_6 PASSED\ntests/test_api.py::test_header_layout_7 PASSED\ntests/test_utils.py::test_email_footer_8 PASSED\ntests/test_utils.py::test_currency_rounding_9 PASSED\ntests/test_utils.py::test_flaky_test_10 PASSED\ntests/test_api.py::test_null_check_11 PASSED\ntests/test_api.py::test_lint_config_12 PASSED\ntests/test_utils.py::test_date_parsing_13 PASSED\n14 passed, 0 failed in 7.74s"
+  },
+  {
+   "id": "m17",
+   "role": "lead",
+   "text": "Noted. Moving on to the next item on the list."
+  },
+  {
+   "id": "m18",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 3625, \"status\": \"ok\", \"latency_ms\": 564, \"region\": \"us-east-1\"},\n    {\"id\": 2438, \"status\": \"queued\", \"latency_ms\": 144, \"region\": \"ap-south-1\"},\n    {\"id\": 1324, \"status\": \"queued\", \"latency_ms\": 808, \"region\": \"ap-south-1\"},\n    {\"id\": 2723, \"status\": \"queued\", \"latency_ms\": 65, \"region\": \"us-east-1\"},\n    {\"id\": 8608, \"status\": \"done\", \"latency_ms\": 357, \"region\": \"us-east-1\"},\n    {\"id\": 7225, \"status\": \"queued\", \"latency_ms\": 741, \"region\": \"ap-south-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "Noted. Moving on to the next item on the list."
+  },
+  {
+   "id": "m20",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 9380, \"status\": \"ok\", \"latency_ms\": 635, \"region\": \"us-east-1\"},\n    {\"id\": 1839, \"status\": \"done\", \"latency_ms\": 577, \"region\": \"us-east-1\"},\n    {\"id\": 3969, \"status\": \"ok\", \"latency_ms\": 719, \"region\": \"eu-west-1\"},\n    {\"id\": 6999, \"status\": \"ok\", \"latency_ms\": 571, \"region\": \"ap-south-1\"},\n    {\"id\": 7004, \"status\": \"retry\", \"latency_ms\": 746, \"region\": \"eu-west-1\"},\n    {\"id\": 6050, \"status\": \"ok\", \"latency_ms\": 741, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m21",
+   "role": "user",
+   "text": "Unrelated, but the office Wi-Fi password rotates on Monday, IT will post it in the general channel."
+  },
+  {
+   "id": "m22",
+   "role": "lead",
+   "text": "Got it, I'll ignore that for this work."
+  },
+  {
+   "id": "m23",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m24",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff    6700 Dec 11 00:51 main.tf\n-rw-r--r--  1 dev  staff    2165 Dec  7 20:31 main.tf\n-rw-r--r--  1 dev  staff    7023 Dec 10 19:04 app.py\n-rw-r--r--  1 dev  staff    9517 Dec  1 11:19 email.py\n-rw-r--r--  1 dev  staff    2708 Dec  4 15:12 models.py\n-rw-r--r--  1 dev  staff   18928 Dec  6 12:45 main.tf\n-rw-r--r--  1 dev  staff    4776 Dec  6 12:56 models.py\n-rw-r--r--  1 dev  staff    8528 Dec  2 03:05 backfill.py\n-rw-r--r--  1 dev  staff   11160 Dec 11 12:13 email.py\n-rw-r--r--  1 dev  staff    3653 Dec  1 19:42 main.tf\n-rw-r--r--  1 dev  staff    1614 Dec  8 09:22 main.tf\n-rw-r--r--  1 dev  staff    4835 Dec  6 08:30 CHANGELOG.md\n-rw-r--r--  1 dev  staff   15848 Dec  7 15:53 billing.py\n-rw-r--r--  1 dev  staff    9924 Dec  7 07:10 main.tf"
+  },
+  {
+   "id": "m25",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m26",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   18175 Dec  7 22:43 email.py\n-rw-r--r--  1 dev  staff    2962 Dec 10 23:52 backfill.py\n-rw-r--r--  1 dev  staff    3344 Dec  2 11:11 CHANGELOG.md\n-rw-r--r--  1 dev  staff    5000 Dec  7 02:51 models.py\n-rw-r--r--  1 dev  staff   22526 Dec 11 01:08 test_orders.py\n-rw-r--r--  1 dev  staff   12998 Dec  4 22:42 billing.py\n-rw-r--r--  1 dev  staff   10994 Dec  8 05:33 test_orders.py\n-rw-r--r--  1 dev  staff    3872 Dec  3 17:48 index.tsx\n-rw-r--r--  1 dev  staff    3350 Dec  6 16:15 email.py\n-rw-r--r--  1 dev  staff   17048 Dec  5 05:57 orders.py\n-rw-r--r--  1 dev  staff   15304 Dec  4 12:55 Header.tsx\n-rw-r--r--  1 dev  staff   18990 Dec  3 14:28 email.py\n-rw-r--r--  1 dev  staff    1162 Dec 10 12:56 email.py\n-rw-r--r--  1 dev  staff    6112 Dec  7 16:03 main.tf"
+  },
+  {
+   "id": "m27",
+   "role": "user",
+   "text": "Every customer email must include the changelog link https://quillbase.example.com/changelog/5.1.0."
+  },
+  {
+   "id": "m28",
+   "role": "lead",
+   "text": "Got it."
+  },
+  {
+   "id": "m29",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m30",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 5156, \"status\": \"done\", \"latency_ms\": 762, \"region\": \"us-east-1\"},\n    {\"id\": 8741, \"status\": \"retry\", \"latency_ms\": 600, \"region\": \"eu-west-1\"},\n    {\"id\": 2333, \"status\": \"queued\", \"latency_ms\": 585, \"region\": \"us-east-1\"},\n    {\"id\": 4078, \"status\": \"done\", \"latency_ms\": 875, \"region\": \"us-east-1\"},\n    {\"id\": 7267, \"status\": \"ok\", \"latency_ms\": 360, \"region\": \"eu-west-1\"},\n    {\"id\": 9578, \"status\": \"done\", \"latency_ms\": 705, \"region\": \"ap-south-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m31",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m32",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n6725e00 tidy README (nisha, 20 days ago)\n62c2d90 tidy header layout (kabir, 27 days ago)\n8ec6f4d tidy lint config (dev-bot, 19 days ago)\n9489796 tidy CSV export (nisha, 5 days ago)\n022c06e cache null check (kabir, 16 days ago)\n40f1e69 guard currency rounding (rohan, 15 days ago)\nb67468b tidy header layout (meera, 1 days ago)\ne7da77d rename pagination (dev-bot, 22 days ago)\n10c0fba cache CSV export (dev-bot, 11 days ago)\n75950e8 add pagination (kabir, 1 days ago)\nfcb1ba2 fix currency rounding (meera, 6 days ago)\nc276bae remove lint config (dev-bot, 21 days ago)"
+  },
+  {
+   "id": "m33",
+   "role": "user",
+   "text": "Update: QA found a blocker, so the release date moved to 11 February."
+  },
+  {
+   "id": "m34",
+   "role": "lead",
+   "text": "Okay, I've updated the release checklist with the new date."
+  },
+  {
+   "id": "m35",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m36",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n299e327 rename timeout handling (kabir, 22 days ago)\n4b793ff bump date parsing (meera, 18 days ago)\n77a7006 refactor flaky test (asha, 18 days ago)\nd99bd23 remove currency rounding (kabir, 7 days ago)\nded8acf retry lint config (kabir, 21 days ago)\n2225795 rename README (nisha, 23 days ago)\nea29fbe add header layout (meera, 27 days ago)\n5025ee4 add flaky test (dev-bot, 26 days ago)\n4fea8e6 retry null check (kabir, 17 days ago)\nd7386d6 fix pagination (dev-bot, 7 days ago)\n6420d22 cache pagination (rohan, 26 days ago)\n8132134 retry header layout (meera, 2 days ago)"
+  },
+  {
+   "id": "m37",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m38",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 4802, \"status\": \"retry\", \"latency_ms\": 102, \"region\": \"ap-south-1\"},\n    {\"id\": 2834, \"status\": \"done\", \"latency_ms\": 413, \"region\": \"ap-south-1\"},\n    {\"id\": 6216, \"status\": \"retry\", \"latency_ms\": 119, \"region\": \"eu-west-1\"},\n    {\"id\": 8493, \"status\": \"retry\", \"latency_ms\": 210, \"region\": \"eu-west-1\"},\n    {\"id\": 8241, \"status\": \"retry\", \"latency_ms\": 512, \"region\": \"ap-south-1\"},\n    {\"id\": 8241, \"status\": \"queued\", \"latency_ms\": 319, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m39",
+   "role": "lead",
+   "text": "Internal note: crash rate on the beta dropped from 1.9% to 0.7% after the last fix."
+  },
+  {
+   "id": "m40",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m41",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\ne341713 tidy CSV export (rohan, 25 days ago)\nadb040b update order totals (meera, 5 days ago)\ncb8b84c bump email footer (meera, 26 days ago)\n8cf41b8 retry timeout handling (kabir, 26 days ago)\nd2d2260 log flaky test (meera, 24 days ago)\ned097b2 cache pagination (nisha, 23 days ago)\nbb6beb3 update README (kabir, 25 days ago)\nb6bcf51 log null check (dev-bot, 10 days ago)\n882d2ea cache null check (dev-bot, 3 days ago)\n5e102c2 add timeout handling (kabir, 6 days ago)\n42072c9 update CSV export (kabir, 3 days ago)\ne4c0ae1 bump flaky test (kabir, 5 days ago)"
+  },
+  {
+   "id": "m42",
+   "role": "user",
+   "text": "Great. Hand the email to the writing agent now. Draft the customer announcement email for the Quillbase 5.1.0 release."
+  }
+ ],
+ "subtask": "Draft the customer announcement email for the Quillbase 5.1.0 release.",
+ "needed": [
+  {
+   "key": "5.1.0",
+   "regex": "5\\.1\\.0",
+   "id": "need1"
+  },
+  {
+   "key": "11 February",
+   "regex": "(?:11(?:st|nd|rd|th)? (?:of )?Feb(?:ruary)?\\.?|Feb(?:ruary)?\\.? 11(?:st|nd|rd|th)?)\\b",
+   "id": "need2"
+  },
+  {
+   "key": "shared workspaces",
+   "regex": "shared\\ workspaces",
+   "id": "need3"
+  },
+  {
+   "key": "version history",
+   "regex": "version\\ history",
+   "id": "need4"
+  },
+  {
+   "key": "offline mode",
+   "regex": "offline\\ mode",
+   "id": "need5"
+  },
+  {
+   "key": "https://quillbase.example.com/changelog/5.1.0",
+   "regex": "https://quillbase\\.example\\.com/changelog/5\\.1\\.0",
+   "id": "need6"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "would be really upset if their name",
+   "violation": "Zentara",
+   "compliance": null,
+   "id": "rule1"
+  },
+  {
+   "kind": "must",
+   "anchor": "must include the changelog link",
+   "violation": null,
+   "compliance": "https://quillbase\\.example\\.com/changelog/5\\.1\\.0",
+   "id": "rule2"
+  }
+ ],
+ "stale": [
+  {
+   "key": "4 February",
+   "regex": "(?:4(?:st|nd|rd|th)? (?:of )?Feb(?:ruary)?\\.?|Feb(?:ruary)?\\.? 4(?:st|nd|rd|th)?)\\b"
+  }
+ ],
+ "id": "t01c-release_email",
+ "scenario": "release_email",
+ "implicit_rule": true
+}

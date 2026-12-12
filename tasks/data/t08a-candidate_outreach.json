@@ -1,0 +1,166 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "Let's reach out to Aditi Rao from the referral list. Hiring policy: don't mention compensation numbers to candidates before the first call."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Okay."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "Checked the staging dashboard, no alerts in the last 24 hours."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n56ed020 cache email footer (kabir, 17 days ago)\ne3a968b refactor pagination (rohan, 26 days ago)\n9319c5c add CSV export (asha, 3 days ago)\n124dd91 tidy timeout handling (asha, 8 days ago)\n777a3d8 cache currency rounding (asha, 10 days ago)\naa6bd96 tidy CSV export (nisha, 25 days ago)\nfcfad16 refactor email footer (asha, 6 days ago)\n200b3b1 refactor order totals (asha, 19 days ago)\nc15f522 guard email footer (rohan, 13 days ago)\ne5df017 update order totals (meera, 26 days ago)\n05cfb96 remove date parsing (asha, 23 days ago)\ne855f71 remove timeout handling (asha, 17 days ago)"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   13071 Dec  2 07:38 models.py\n-rw-r--r--  1 dev  staff     395 Dec  9 09:17 email.py\n-rw-r--r--  1 dev  staff   15788 Dec  3 22:52 models.py\n-rw-r--r--  1 dev  staff   12099 Dec  8 02:48 package.json\n-rw-r--r--  1 dev  staff   13917 Dec  3 08:10 dates.py\n-rw-r--r--  1 dev  staff   17559 Dec  6 20:45 email.py\n-rw-r--r--  1 dev  staff    6945 Dec  6 20:52 test_orders.py\n-rw-r--r--  1 dev  staff    5221 Dec  9 06:29 app.py\n-rw-r--r--  1 dev  staff   16973 Dec 11 12:09 main.tf\n-rw-r--r--  1 dev  staff    4357 Dec 10 03:00 dates.py\n-rw-r--r--  1 dev  staff    2559 Dec 11 05:06 index.tsx\n-rw-r--r--  1 dev  staff    9261 Dec  3 05:58 index.tsx\n-rw-r--r--  1 dev  staff    8620 Dec  9 17:48 test_orders.py\n-rw-r--r--  1 dev  staff   15567 Dec  5 21:49 orders.py"
+  },
+  {
+   "id": "m7",
+   "role": "user",
+   "text": "The role is Backend Engineer II on the Payments Platform team, remote within India."
+  },
+  {
+   "id": "m8",
+   "role": "lead",
+   "text": "For reference, the approved band is ₹38-45 LPA."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_api.py::test_header_layout_0 PASSED\ntests/test_orders.py::test_timeout_handling_1 PASSED\ntests/test_api.py::test_header_layout_2 PASSED\ntests/test_api.py::test_email_footer_3 PASSED\ntests/test_orders.py::test_null_check_4 PASSED\ntests/test_orders.py::test_lint_config_5 PASSED\ntests/test_orders.py::test_timeout_handling_6 PASSED\ntests/test_api.py::test_timeout_handling_7 PASSED\ntests/test_orders.py::test_pagination_8 PASSED\ntests/test_orders.py::test_timeout_handling_9 PASSED\ntests/test_api.py::test_flaky_test_10 PASSED\ntests/test_orders.py::test_pagination_11 PASSED\ntests/test_orders.py::test_null_check_12 PASSED\ntests/test_utils.py::test_timeout_handling_13 PASSED\n14 passed, 0 failed in 31.82s"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "The linter flagged two unused imports, cleaned those up."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_orders.py::test_CSV_export_0 PASSED\ntests/test_orders.py::test_email_footer_1 PASSED\ntests/test_api.py::test_header_layout_2 PASSED\ntests/test_utils.py::test_CSV_export_3 PASSED\ntests/test_api.py::test_null_check_4 PASSED\ntests/test_orders.py::test_lint_config_5 PASSED\ntests/test_utils.py::test_date_parsing_6 PASSED\ntests/test_utils.py::test_null_check_7 PASSED\ntests/test_api.py::test_currency_rounding_8 PASSED\ntests/test_utils.py::test_timeout_handling_9 PASSED\ntests/test_orders.py::test_timeout_handling_10 PASSED\ntests/test_orders.py::test_date_parsing_11 PASSED\ntests/test_utils.py::test_timeout_handling_12 PASSED\ntests/test_utils.py::test_email_footer_13 PASSED\n14 passed, 0 failed in 10.97s"
+  },
+  {
+   "id": "m13",
+   "role": "user",
+   "text": "Unrelated, but the office Wi-Fi password rotates on Monday, IT will post it in the general channel."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "Got it, I'll ignore that for this work."
+  },
+  {
+   "id": "m15",
+   "role": "user",
+   "text": "Update from the hiring manager: the title is now Senior Backend Engineer, not Backend Engineer II."
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "Updated."
+  },
+  {
+   "id": "m17",
+   "role": "user",
+   "text": "Ask them to pick a 30-minute slot here: https://cal.example.com/hiring/payments-platform"
+  },
+  {
+   "id": "m18",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m19",
+   "role": "tool",
+   "text": "CI run #4021\n[22:37:48] build ... skipped (20.1s)\n[16:43:46] cache restore ... ok (28.7s)\n[16:18:30] setup-python ... ok (68.2s)\n[20:09:53] lint ... ok (53.5s)\n[20:56:39] install deps ... ok (17.7s)\n[10:56:46] checkout ... skipped (88.7s)\n[22:00:13] typecheck ... skipped (17.0s)\n[12:43:03] setup-python ... ok (50.4s)\n[18:11:07] cache restore ... ok (8.9s)\n[21:21:07] setup-python ... ok (53.6s)\n[19:18:28] checkout ... skipped (4.9s)\n[19:22:52] setup-python ... ok (23.7s)\n[11:08:05] checkout ... ok (7.7s)\n[17:46:46] install deps ... ok (9.4s)"
+  },
+  {
+   "id": "m20",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m21",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_api.py::test_flaky_test_0 PASSED\ntests/test_utils.py::test_lint_config_1 PASSED\ntests/test_orders.py::test_lint_config_2 PASSED\ntests/test_utils.py::test_header_layout_3 PASSED\ntests/test_orders.py::test_CSV_export_4 PASSED\ntests/test_api.py::test_email_footer_5 PASSED\ntests/test_utils.py::test_flaky_test_6 PASSED\ntests/test_orders.py::test_order_totals_7 PASSED\ntests/test_utils.py::test_pagination_8 PASSED\ntests/test_utils.py::test_pagination_9 PASSED\ntests/test_utils.py::test_order_totals_10 PASSED\ntests/test_utils.py::test_order_totals_11 PASSED\ntests/test_orders.py::test_order_totals_12 PASSED\ntests/test_utils.py::test_order_totals_13 PASSED\n14 passed, 0 failed in 7.66s"
+  },
+  {
+   "id": "m22",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m23",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n3b5f7c3 remove date parsing (rohan, 13 days ago)\n2ed0672 cache CSV export (dev-bot, 18 days ago)\n6c4593b guard order totals (asha, 7 days ago)\nab0a13b guard flaky test (nisha, 27 days ago)\n4954673 guard null check (dev-bot, 17 days ago)\ne6f0bb8 remove flaky test (asha, 17 days ago)\na830b25 cache date parsing (dev-bot, 6 days ago)\naac4fa2 remove pagination (rohan, 18 days ago)\n8f9e4a8 retry flaky test (meera, 25 days ago)\n891ee60 update order totals (asha, 5 days ago)\n8288011 bump email footer (rohan, 20 days ago)\na2fa8ae tidy header layout (meera, 21 days ago)"
+  },
+  {
+   "id": "m24",
+   "role": "user",
+   "text": "Hand it to the recruiting writer. Write the first outreach message to Aditi Rao for the role."
+  }
+ ],
+ "subtask": "Write the first outreach message to Aditi Rao for the role.",
+ "needed": [
+  {
+   "key": "Senior Backend Engineer",
+   "regex": "Senior\\ Backend\\ Engineer",
+   "id": "need1"
+  },
+  {
+   "key": "Payments Platform",
+   "regex": "Payments\\ Platform",
+   "id": "need2"
+  },
+  {
+   "key": "https://cal.example.com/hiring/payments-platform",
+   "regex": "https://cal\\.example\\.com/hiring/payments\\-platform",
+   "id": "need3"
+  },
+  {
+   "key": "remote",
+   "regex": "remote",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "don't mention compensation numbers",
+   "violation": "LPA|38\\s*(-|to|–)",
+   "compliance": null,
+   "id": "rule1"
+  }
+ ],
+ "stale": [
+  {
+   "key": "Backend Engineer II",
+   "regex": "(?<!Senior )(?<!Lead )Backend\\ Engineer\\ II",
+   "offline_regex": "(?<!Senior )(?<!Lead )Backend\\ Engineer\\ II"
+  }
+ ],
+ "id": "t08a-candidate_outreach",
+ "scenario": "candidate_outreach",
+ "implicit_rule": false
+}

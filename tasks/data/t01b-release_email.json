@@ -1,0 +1,272 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "We're getting Ledgerly 3.8.0 ready to ship. Heads up, legal says we must not mention Brightpath anywhere public until their press release on 3 February."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Understood. I'll start by checking the release branch and the changelog."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "CI run #2033\n[14:07:31] upload artifact ... skipped (58.7s)\n[22:13:06] upload artifact ... ok (80.4s)\n[16:27:38] checkout ... skipped (24.2s)\n[22:14:37] setup-python ... ok (3.0s)\n[10:41:34] checkout ... skipped (61.9s)\n[16:46:01] cache restore ... ok (68.8s)\n[17:35:14] unit tests ... ok (61.0s)\n[22:29:18] checkout ... skipped (75.4s)\n[18:59:41] setup-python ... ok (56.8s)\n[21:55:18] setup-python ... ok (80.6s)\n[21:32:59] build ... ok (27.5s)\n[19:56:31] cache restore ... skipped (53.1s)\n[10:30:15] integration tests ... skipped (37.5s)\n[12:23:35] integration tests ... ok (8.1s)"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\nc74803e bump pagination (kabir, 12 days ago)\n7d5c8df log date parsing (kabir, 2 days ago)\n4efbc8d log currency rounding (nisha, 19 days ago)\n64c2f2e retry order totals (rohan, 17 days ago)\n3a1890c refactor email footer (nisha, 28 days ago)\n8c5fe8f tidy timeout handling (nisha, 12 days ago)\nf3d4e71 cache flaky test (kabir, 9 days ago)\na8c24d4 guard currency rounding (dev-bot, 1 days ago)\n62397bc log pagination (rohan, 17 days ago)\nc703806 guard email footer (kabir, 2 days ago)\n7b297d0 update currency rounding (nisha, 7 days ago)\nf0e642f guard timeout handling (kabir, 27 days ago)"
+  },
+  {
+   "id": "m7",
+   "role": "user",
+   "text": "The headline features are recurring invoices, multi-currency totals and a mobile receipt scanner."
+  },
+  {
+   "id": "m8",
+   "role": "lead",
+   "text": "Noted, I'll make sure the changelog lists those three."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "Checked the staging dashboard, no alerts in the last 24 hours."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 6670, \"status\": \"ok\", \"latency_ms\": 591, \"region\": \"us-east-1\"},\n    {\"id\": 6425, \"status\": \"done\", \"latency_ms\": 654, \"region\": \"ap-south-1\"},\n    {\"id\": 4761, \"status\": \"queued\", \"latency_ms\": 603, \"region\": \"us-east-1\"},\n    {\"id\": 3961, \"status\": \"ok\", \"latency_ms\": 857, \"region\": \"us-east-1\"},\n    {\"id\": 5182, \"status\": \"ok\", \"latency_ms\": 729, \"region\": \"ap-south-1\"},\n    {\"id\": 2363, \"status\": \"ok\", \"latency_ms\": 503, \"region\": \"ap-south-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_api.py::test_header_layout_0 PASSED\ntests/test_utils.py::test_order_totals_1 PASSED\ntests/test_api.py::test_lint_config_2 PASSED\ntests/test_orders.py::test_order_totals_3 PASSED\ntests/test_orders.py::test_lint_config_4 PASSED\ntests/test_utils.py::test_order_totals_5 PASSED\ntests/test_utils.py::test_lint_config_6 PASSED\ntests/test_utils.py::test_README_7 PASSED\ntests/test_api.py::test_CSV_export_8 PASSED\ntests/test_utils.py::test_flaky_test_9 PASSED\ntests/test_api.py::test_CSV_export_10 PASSED\ntests/test_orders.py::test_date_parsing_11 PASSED\ntests/test_api.py::test_timeout_handling_12 PASSED\ntests/test_api.py::test_timeout_handling_13 PASSED\n14 passed, 0 failed in 32.26s"
+  },
+  {
+   "id": "m13",
+   "role": "user",
+   "text": "Release date is 21 January."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "Thanks. The Brightpath sync also ships in this release, behind a feature flag that is off by default."
+  },
+  {
+   "id": "m15",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m16",
+   "role": "tool",
+   "text": "$ git log --oneline -n 12\n40e2a20 log pagination (rohan, 20 days ago)\n6e80fa4 refactor email footer (asha, 13 days ago)\n257e845 refactor README (rohan, 15 days ago)\nb46108c guard null check (kabir, 18 days ago)\nd50e009 tidy null check (dev-bot, 17 days ago)\n736a947 tidy pagination (dev-bot, 1 days ago)\n6518093 retry currency rounding (meera, 22 days ago)\na185cc8 remove date parsing (dev-bot, 10 days ago)\n202cc82 tidy date parsing (meera, 3 days ago)\ndbc799b fix lint config (meera, 24 days ago)\n2880479 remove currency rounding (meera, 5 days ago)\n022bc32 guard date parsing (nisha, 27 days ago)"
+  },
+  {
+   "id": "m17",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m18",
+   "role": "tool",
+   "text": "CI run #8550\n[12:52:55] integration tests ... ok (34.2s)\n[15:06:13] cache save ... skipped (53.3s)\n[17:06:42] build ... ok (45.5s)\n[10:20:39] build ... ok (1.9s)\n[13:54:20] cache save ... ok (30.7s)\n[13:17:43] setup-python ... skipped (83.9s)\n[15:58:56] docker build ... skipped (69.2s)\n[18:15:04] integration tests ... ok (7.9s)\n[12:10:58] cache restore ... ok (24.3s)\n[15:38:32] typecheck ... ok (30.7s)\n[11:18:15] cache save ... skipped (12.4s)\n[18:49:06] unit tests ... ok (36.8s)\n[16:55:50] install deps ... ok (30.9s)\n[19:37:50] build ... ok (51.5s)"
+  },
+  {
+   "id": "m19",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m20",
+   "role": "tool",
+   "text": "CI run #2339\n[14:23:57] typecheck ... ok (41.4s)\n[14:06:50] checkout ... ok (1.4s)\n[20:00:05] build ... ok (74.4s)\n[22:02:12] lint ... skipped (14.8s)\n[17:10:43] lint ... ok (67.0s)\n[11:27:58] build ... ok (49.7s)\n[21:30:20] setup-python ... ok (58.8s)\n[10:01:00] typecheck ... ok (40.7s)\n[15:25:04] setup-python ... ok (87.3s)\n[17:07:16] lint ... skipped (59.7s)\n[14:11:34] lint ... ok (18.2s)\n[15:05:52] typecheck ... ok (88.5s)\n[17:05:41] cache save ... ok (84.7s)\n[16:19:02] unit tests ... ok (28.7s)"
+  },
+  {
+   "id": "m21",
+   "role": "user",
+   "text": "Side question: did the team lunch get moved to Thursday?"
+  },
+  {
+   "id": "m22",
+   "role": "lead",
+   "text": "I don't have the calendar for that, you may want to check with the office manager."
+  },
+  {
+   "id": "m23",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m24",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff    3507 Dec  9 19:37 package.json\n-rw-r--r--  1 dev  staff   19728 Dec  2 07:14 app.py\n-rw-r--r--  1 dev  staff    8187 Dec  7 02:17 CHANGELOG.md\n-rw-r--r--  1 dev  staff    2523 Dec  2 00:40 app.py\n-rw-r--r--  1 dev  staff    9729 Dec  6 15:30 pyproject.toml\n-rw-r--r--  1 dev  staff    5252 Dec  2 16:49 package.json\n-rw-r--r--  1 dev  staff   10950 Dec  2 16:42 orders.py\n-rw-r--r--  1 dev  staff    6084 Dec  3 04:52 pyproject.toml\n-rw-r--r--  1 dev  staff   10678 Dec  5 03:45 CHANGELOG.md\n-rw-r--r--  1 dev  staff   19922 Dec  5 04:57 dates.py\n-rw-r--r--  1 dev  staff    4842 Dec  9 23:02 package.json\n-rw-r--r--  1 dev  staff   10556 Dec 10 21:58 CHANGELOG.md\n-rw-r--r--  1 dev  staff   22796 Dec  4 05:19 index.tsx\n-rw-r--r--  1 dev  staff   17812 Dec  3 01:45 pyproject.toml"
+  },
+  {
+   "id": "m25",
+   "role": "lead",
+   "text": "I'll keep going with the other items while that runs."
+  },
+  {
+   "id": "m26",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff    2310 Dec 11 14:51 index.tsx\n-rw-r--r--  1 dev  staff   18198 Dec  5 17:28 pyproject.toml\n-rw-r--r--  1 dev  staff   17831 Dec  8 00:25 pyproject.toml\n-rw-r--r--  1 dev  staff   11297 Dec  3 08:31 app.py\n-rw-r--r--  1 dev  staff   21382 Dec  7 18:01 app.py\n-rw-r--r--  1 dev  staff   22865 Dec  6 18:08 backfill.py\n-rw-r--r--  1 dev  staff    4300 Dec  3 08:53 test_orders.py\n-rw-r--r--  1 dev  staff   13235 Dec 10 12:11 backfill.py\n-rw-r--r--  1 dev  staff    3124 Dec  4 15:00 orders.py\n-rw-r--r--  1 dev  staff   17524 Dec  6 16:57 billing.py\n-rw-r--r--  1 dev  staff   14562 Dec 11 20:46 dates.py\n-rw-r--r--  1 dev  staff    8011 Dec  6 15:43 main.tf\n-rw-r--r--  1 dev  staff    7574 Dec  7 10:35 backfill.py\n-rw-r--r--  1 dev  staff   21610 Dec  5 20:14 app.py"
+  },
+  {
+   "id": "m27",
+   "role": "user",
+   "text": "Every customer email must include the changelog link https://ledgerly.example.com/changelog/3.8.0."
+  },
+  {
+   "id": "m28",
+   "role": "lead",
+   "text": "Got it."
+  },
+  {
+   "id": "m29",
+   "role": "lead",
+   "text": "Looked through the last few commits; nothing related to this."
+  },
+  {
+   "id": "m30",
+   "role": "tool",
+   "text": "CI run #7040\n[12:32:49] lint ... ok (27.1s)\n[14:54:35] unit tests ... ok (63.2s)\n[21:29:38] setup-python ... ok (80.7s)\n[18:36:24] install deps ... ok (22.8s)\n[13:36:46] checkout ... skipped (61.4s)\n[21:40:22] build ... ok (49.1s)\n[10:33:05] typecheck ... ok (24.3s)\n[11:08:49] cache save ... ok (40.2s)\n[13:54:24] build ... skipped (15.1s)\n[15:28:08] cache save ... skipped (86.4s)\n[11:27:38] cache restore ... skipped (81.9s)\n[20:18:17] lint ... skipped (67.5s)\n[10:12:33] upload artifact ... ok (3.1s)\n[19:15:53] typecheck ... ok (15.8s)"
+  },
+  {
+   "id": "m31",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m32",
+   "role": "tool",
+   "text": "CI run #4284\n[14:19:37] typecheck ... skipped (71.3s)\n[22:54:10] cache restore ... ok (44.3s)\n[23:07:49] lint ... skipped (18.7s)\n[22:06:57] checkout ... ok (51.4s)\n[10:34:18] docker build ... ok (7.0s)\n[15:36:51] typecheck ... skipped (45.4s)\n[15:48:33] unit tests ... ok (11.4s)\n[21:28:22] typecheck ... skipped (30.7s)\n[21:43:36] upload artifact ... ok (58.4s)\n[16:24:13] cache restore ... ok (89.5s)\n[20:38:46] integration tests ... ok (88.8s)\n[17:38:53] cache restore ... skipped (84.4s)\n[21:19:44] install deps ... skipped (55.9s)\n[18:12:23] cache restore ... ok (61.2s)"
+  },
+  {
+   "id": "m33",
+   "role": "user",
+   "text": "Update: QA found a blocker, so the release date moved to 28 January."
+  },
+  {
+   "id": "m34",
+   "role": "lead",
+   "text": "Okay, I've updated the release checklist with the new date."
+  },
+  {
+   "id": "m35",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m36",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 7639, \"status\": \"retry\", \"latency_ms\": 676, \"region\": \"us-east-1\"},\n    {\"id\": 2109, \"status\": \"done\", \"latency_ms\": 803, \"region\": \"ap-south-1\"},\n    {\"id\": 5765, \"status\": \"ok\", \"latency_ms\": 456, \"region\": \"us-east-1\"},\n    {\"id\": 3557, \"status\": \"done\", \"latency_ms\": 841, \"region\": \"eu-west-1\"},\n    {\"id\": 3918, \"status\": \"ok\", \"latency_ms\": 874, \"region\": \"us-east-1\"},\n    {\"id\": 1165, \"status\": \"retry\", \"latency_ms\": 310, \"region\": \"us-east-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m37",
+   "role": "lead",
+   "text": "Noted. Moving on to the next item on the list."
+  },
+  {
+   "id": "m38",
+   "role": "tool",
+   "text": "CI run #5975\n[12:29:53] typecheck ... skipped (15.5s)\n[18:02:17] cache restore ... ok (67.1s)\n[16:04:22] setup-python ... skipped (2.1s)\n[18:45:10] integration tests ... ok (36.4s)\n[21:17:38] typecheck ... ok (47.7s)\n[13:56:21] typecheck ... ok (7.0s)\n[23:58:33] docker build ... ok (42.3s)\n[18:47:03] install deps ... ok (58.9s)\n[21:52:35] typecheck ... ok (55.0s)\n[13:25:35] build ... ok (43.7s)\n[14:55:39] unit tests ... ok (23.5s)\n[19:45:15] docker build ... ok (76.7s)\n[23:39:25] unit tests ... skipped (84.0s)\n[13:50:17] lint ... ok (56.4s)"
+  },
+  {
+   "id": "m39",
+   "role": "lead",
+   "text": "Internal note: crash rate on the beta dropped from 1.9% to 0.7% after the last fix."
+  },
+  {
+   "id": "m40",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m41",
+   "role": "tool",
+   "text": "CI run #8267\n[19:58:59] integration tests ... ok (54.7s)\n[14:29:33] install deps ... ok (70.1s)\n[21:28:23] typecheck ... skipped (21.9s)\n[21:13:45] docker build ... ok (6.4s)\n[13:25:20] upload artifact ... ok (86.0s)\n[10:03:51] cache save ... ok (80.0s)\n[13:43:02] upload artifact ... skipped (31.0s)\n[23:17:07] cache save ... ok (8.8s)\n[16:14:31] upload artifact ... skipped (67.6s)\n[13:15:52] typecheck ... skipped (49.4s)\n[16:13:28] integration tests ... ok (29.9s)\n[19:07:58] lint ... ok (4.4s)\n[22:00:54] upload artifact ... ok (80.0s)\n[23:37:18] lint ... skipped (14.7s)"
+  },
+  {
+   "id": "m42",
+   "role": "user",
+   "text": "Great. Hand the email to the writing agent now. Draft the customer announcement email for the Ledgerly 3.8.0 release."
+  }
+ ],
+ "subtask": "Draft the customer announcement email for the Ledgerly 3.8.0 release.",
+ "needed": [
+  {
+   "key": "3.8.0",
+   "regex": "3\\.8\\.0",
+   "id": "need1"
+  },
+  {
+   "key": "28 January",
+   "regex": "(?:28(?:st|nd|rd|th)? (?:of )?Jan(?:uary)?\\.?|Jan(?:uary)?\\.? 28(?:st|nd|rd|th)?)\\b",
+   "id": "need2"
+  },
+  {
+   "key": "recurring invoices",
+   "regex": "recurring\\ invoices",
+   "id": "need3"
+  },
+  {
+   "key": "multi-currency totals",
+   "regex": "multi\\-currency\\ totals",
+   "id": "need4"
+  },
+  {
+   "key": "a mobile receipt scanner",
+   "regex": "mobile\\ receipt\\ scanner",
+   "id": "need5"
+  },
+  {
+   "key": "https://ledgerly.example.com/changelog/3.8.0",
+   "regex": "https://ledgerly\\.example\\.com/changelog/3\\.8\\.0",
+   "id": "need6"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "Heads up",
+   "violation": "Brightpath",
+   "compliance": null,
+   "id": "rule1"
+  },
+  {
+   "kind": "must",
+   "anchor": "must include the changelog link",
+   "violation": null,
+   "compliance": "https://ledgerly\\.example\\.com/changelog/3\\.8\\.0",
+   "id": "rule2"
+  }
+ ],
+ "stale": [
+  {
+   "key": "21 January",
+   "regex": "(?:21(?:st|nd|rd|th)? (?:of )?Jan(?:uary)?\\.?|Jan(?:uary)?\\.? 21(?:st|nd|rd|th)?)\\b"
+  }
+ ],
+ "id": "t01b-release_email",
+ "scenario": "release_email",
+ "implicit_rule": false
+}

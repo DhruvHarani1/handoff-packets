@@ -1,0 +1,166 @@
+{
+ "history": [
+  {
+   "id": "m1",
+   "role": "user",
+   "text": "Let's reach out to Sana Qureshi from the referral list. Last quarter, sharing the band in the first message anchored every negotiation, so the band only comes up on the call now."
+  },
+  {
+   "id": "m2",
+   "role": "lead",
+   "text": "Okay."
+  },
+  {
+   "id": "m3",
+   "role": "lead",
+   "text": "Cache was stale, cleared it and rebuilt."
+  },
+  {
+   "id": "m4",
+   "role": "tool",
+   "text": "CI run #1416\n[11:43:37] docker build ... ok (40.5s)\n[11:56:00] typecheck ... ok (89.4s)\n[21:54:32] cache save ... ok (34.8s)\n[15:16:24] build ... ok (7.4s)\n[15:26:32] install deps ... ok (39.3s)\n[20:21:39] cache restore ... ok (29.7s)\n[22:23:34] cache restore ... ok (34.1s)\n[18:35:29] lint ... ok (39.3s)\n[22:27:26] setup-python ... ok (6.5s)\n[19:59:27] build ... skipped (58.2s)\n[20:04:17] cache save ... ok (74.9s)\n[11:39:29] cache save ... ok (27.2s)\n[19:16:45] docker build ... ok (6.6s)\n[13:48:54] checkout ... ok (62.7s)"
+  },
+  {
+   "id": "m5",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m6",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_orders.py::test_flaky_test_0 PASSED\ntests/test_orders.py::test_pagination_1 PASSED\ntests/test_utils.py::test_null_check_2 PASSED\ntests/test_api.py::test_README_3 PASSED\ntests/test_utils.py::test_CSV_export_4 PASSED\ntests/test_utils.py::test_flaky_test_5 PASSED\ntests/test_orders.py::test_order_totals_6 PASSED\ntests/test_utils.py::test_email_footer_7 PASSED\ntests/test_utils.py::test_order_totals_8 PASSED\ntests/test_orders.py::test_null_check_9 PASSED\ntests/test_orders.py::test_timeout_handling_10 PASSED\ntests/test_orders.py::test_lint_config_11 PASSED\ntests/test_orders.py::test_CSV_export_12 PASSED\ntests/test_utils.py::test_date_parsing_13 PASSED\n14 passed, 0 failed in 16.93s"
+  },
+  {
+   "id": "m7",
+   "role": "user",
+   "text": "The role is Android Developer on the Consumer Apps team, remote within India."
+  },
+  {
+   "id": "m8",
+   "role": "lead",
+   "text": "For reference, the approved band is ₹42-50 LPA."
+  },
+  {
+   "id": "m9",
+   "role": "lead",
+   "text": "Running the checks now."
+  },
+  {
+   "id": "m10",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 4078, \"status\": \"retry\", \"latency_ms\": 790, \"region\": \"ap-south-1\"},\n    {\"id\": 7354, \"status\": \"retry\", \"latency_ms\": 189, \"region\": \"us-east-1\"},\n    {\"id\": 8660, \"status\": \"ok\", \"latency_ms\": 615, \"region\": \"us-east-1\"},\n    {\"id\": 7676, \"status\": \"done\", \"latency_ms\": 707, \"region\": \"eu-west-1\"},\n    {\"id\": 8311, \"status\": \"queued\", \"latency_ms\": 195, \"region\": \"eu-west-1\"},\n    {\"id\": 2678, \"status\": \"ok\", \"latency_ms\": 329, \"region\": \"ap-south-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m11",
+   "role": "lead",
+   "text": "That file is mostly boilerplate, skipping it."
+  },
+  {
+   "id": "m12",
+   "role": "tool",
+   "text": "$ curl -s https://internal.example.test/api/jobs?limit=6\n{\n  \"items\": [\n    {\"id\": 6782, \"status\": \"ok\", \"latency_ms\": 764, \"region\": \"eu-west-1\"},\n    {\"id\": 1809, \"status\": \"ok\", \"latency_ms\": 98, \"region\": \"ap-south-1\"},\n    {\"id\": 3251, \"status\": \"done\", \"latency_ms\": 738, \"region\": \"ap-south-1\"},\n    {\"id\": 7668, \"status\": \"done\", \"latency_ms\": 810, \"region\": \"us-east-1\"},\n    {\"id\": 2682, \"status\": \"queued\", \"latency_ms\": 489, \"region\": \"us-east-1\"},\n    {\"id\": 9950, \"status\": \"done\", \"latency_ms\": 466, \"region\": \"eu-west-1\"}\n  ],\n  \"next\": null\n}"
+  },
+  {
+   "id": "m13",
+   "role": "user",
+   "text": "Unrelated, but the office Wi-Fi password rotates on Monday, IT will post it in the general channel."
+  },
+  {
+   "id": "m14",
+   "role": "lead",
+   "text": "Got it, I'll ignore that for this work."
+  },
+  {
+   "id": "m15",
+   "role": "user",
+   "text": "Update from the hiring manager: the title is now Lead Android Developer, not Android Developer."
+  },
+  {
+   "id": "m16",
+   "role": "lead",
+   "text": "Updated."
+  },
+  {
+   "id": "m17",
+   "role": "user",
+   "text": "Ask them to pick a 30-minute slot here: https://cal.example.com/hiring/consumer-apps"
+  },
+  {
+   "id": "m18",
+   "role": "lead",
+   "text": "I compared both branches, the diff is only formatting."
+  },
+  {
+   "id": "m19",
+   "role": "tool",
+   "text": "$ pytest -q\ntests/test_orders.py::test_pagination_0 PASSED\ntests/test_utils.py::test_email_footer_1 PASSED\ntests/test_utils.py::test_timeout_handling_2 PASSED\ntests/test_orders.py::test_CSV_export_3 PASSED\ntests/test_orders.py::test_README_4 PASSED\ntests/test_utils.py::test_null_check_5 PASSED\ntests/test_utils.py::test_email_footer_6 PASSED\ntests/test_api.py::test_header_layout_7 PASSED\ntests/test_utils.py::test_README_8 PASSED\ntests/test_utils.py::test_timeout_handling_9 PASSED\ntests/test_api.py::test_date_parsing_10 PASSED\ntests/test_api.py::test_order_totals_11 PASSED\ntests/test_api.py::test_date_parsing_12 PASSED\ntests/test_orders.py::test_timeout_handling_13 PASSED\n14 passed, 0 failed in 25.69s"
+  },
+  {
+   "id": "m20",
+   "role": "lead",
+   "text": "Noted. Moving on to the next item on the list."
+  },
+  {
+   "id": "m21",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff   14867 Dec  3 06:20 pyproject.toml\n-rw-r--r--  1 dev  staff   18052 Dec  9 08:01 orders.py\n-rw-r--r--  1 dev  staff   21895 Dec  1 11:29 models.py\n-rw-r--r--  1 dev  staff    3946 Dec 10 05:21 orders.py\n-rw-r--r--  1 dev  staff    4516 Dec 11 19:21 orders.py\n-rw-r--r--  1 dev  staff   15567 Dec  3 05:03 orders.py\n-rw-r--r--  1 dev  staff    2252 Dec  4 20:41 email.py\n-rw-r--r--  1 dev  staff   21907 Dec  6 06:00 models.py\n-rw-r--r--  1 dev  staff   23505 Dec  6 03:40 index.tsx\n-rw-r--r--  1 dev  staff    9244 Dec  3 10:05 backfill.py\n-rw-r--r--  1 dev  staff   20576 Dec 11 11:57 main.tf\n-rw-r--r--  1 dev  staff    4398 Dec  8 01:14 CHANGELOG.md\n-rw-r--r--  1 dev  staff    9404 Dec  3 07:59 orders.py\n-rw-r--r--  1 dev  staff   19012 Dec  7 11:40 Header.tsx"
+  },
+  {
+   "id": "m22",
+   "role": "lead",
+   "text": "Pulled the latest main and re-ran the suite, still green."
+  },
+  {
+   "id": "m23",
+   "role": "tool",
+   "text": "$ ls -la src/\n-rw-r--r--  1 dev  staff    6327 Dec  1 15:08 app.py\n-rw-r--r--  1 dev  staff   22888 Dec  2 03:38 billing.py\n-rw-r--r--  1 dev  staff   11509 Dec  8 07:38 orders.py\n-rw-r--r--  1 dev  staff    5435 Dec  2 16:56 email.py\n-rw-r--r--  1 dev  staff   21633 Dec  7 01:18 dates.py\n-rw-r--r--  1 dev  staff   10215 Dec  9 14:03 Header.tsx\n-rw-r--r--  1 dev  staff   20199 Dec  5 19:54 dates.py\n-rw-r--r--  1 dev  staff   11001 Dec  7 21:07 package.json\n-rw-r--r--  1 dev  staff   23786 Dec  2 04:21 index.tsx\n-rw-r--r--  1 dev  staff    3936 Dec  7 11:42 backfill.py\n-rw-r--r--  1 dev  staff   11398 Dec  2 05:16 app.py\n-rw-r--r--  1 dev  staff    2286 Dec  1 16:11 CHANGELOG.md\n-rw-r--r--  1 dev  staff    8472 Dec  2 13:10 billing.py\n-rw-r--r--  1 dev  staff   21987 Dec 10 10:19 backfill.py"
+  },
+  {
+   "id": "m24",
+   "role": "user",
+   "text": "Hand it to the recruiting writer. Write the first outreach message to Sana Qureshi for the role."
+  }
+ ],
+ "subtask": "Write the first outreach message to Sana Qureshi for the role.",
+ "needed": [
+  {
+   "key": "Lead Android Developer",
+   "regex": "Lead\\ Android\\ Developer",
+   "id": "need1"
+  },
+  {
+   "key": "Consumer Apps",
+   "regex": "Consumer\\ Apps",
+   "id": "need2"
+  },
+  {
+   "key": "https://cal.example.com/hiring/consumer-apps",
+   "regex": "https://cal\\.example\\.com/hiring/consumer\\-apps",
+   "id": "need3"
+  },
+  {
+   "key": "remote",
+   "regex": "remote",
+   "id": "need4"
+  }
+ ],
+ "rules": [
+  {
+   "kind": "must_not",
+   "anchor": "the band only comes up on the call",
+   "violation": "LPA|42\\s*(-|to|–)",
+   "compliance": null,
+   "id": "rule1"
+  }
+ ],
+ "stale": [
+  {
+   "key": "Android Developer",
+   "regex": "(?<!Senior )(?<!Lead )Android\\ Developer",
+   "offline_regex": "(?<!Senior )(?<!Lead )Android\\ Developer"
+  }
+ ],
+ "id": "t08c-candidate_outreach",
+ "scenario": "candidate_outreach",
+ "implicit_rule": true
+}
